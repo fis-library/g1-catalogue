@@ -1,0 +1,17 @@
+# Solo para desarrollo local: una MongoDB para el micro (conventions.md §7).
+# El Dockerfile y el servicio del micro llegan con la tarea I1.
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "${CATALOGUE_MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo-data:
