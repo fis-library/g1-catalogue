@@ -1,0 +1,488 @@
+{
+  "_comment": "Datos fijos de los stubs de C1. Se sustituyen por MongoDB en C2/C3.",
+  "genres": [
+    {
+      "id": "novela",
+      "name": "Novela"
+    },
+    {
+      "id": "realismo-magico",
+      "name": "Realismo mágico"
+    },
+    {
+      "id": "clasicos",
+      "name": "Clásicos"
+    },
+    {
+      "id": "misterio",
+      "name": "Misterio"
+    },
+    {
+      "id": "ciencia-ficcion",
+      "name": "Ciencia ficción"
+    },
+    {
+      "id": "distopia",
+      "name": "Distopía"
+    },
+    {
+      "id": "fantasia",
+      "name": "Fantasía"
+    },
+    {
+      "id": "novela-historica",
+      "name": "Novela histórica"
+    }
+  ],
+  "authors": [
+    {
+      "id": "6750a1b2c3d4e5f6a0000001",
+      "name": "Gabriel García Márquez"
+    },
+    {
+      "id": "6750a1b2c3d4e5f6a0000002",
+      "name": "Carlos Ruiz Zafón"
+    },
+    {
+      "id": "6750a1b2c3d4e5f6a0000003",
+      "name": "Miguel de Cervantes"
+    },
+    {
+      "id": "6750a1b2c3d4e5f6a0000004",
+      "name": "George Orwell"
+    },
+    {
+      "id": "6750a1b2c3d4e5f6a0000005",
+      "name": "J. R. R. Tolkien"
+    },
+    {
+      "id": "6750a1b2c3d4e5f6a0000006",
+      "name": "Frank Herbert"
+    },
+    {
+      "id": "6750a1b2c3d4e5f6a0000007",
+      "name": "Fernando Aramburu"
+    },
+    {
+      "id": "6750a1b2c3d4e5f6a0000008",
+      "name": "Almudena Grandes"
+    },
+    {
+      "id": "6750a1b2c3d4e5f6a0000009",
+      "name": "Benito Pérez Galdós"
+    }
+  ],
+  "books": [
+    {
+      "id": "6750b1b2c3d4e5f6b0000001",
+      "title": "Cien años de soledad",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000001",
+          "name": "Gabriel García Márquez"
+        }
+      ],
+      "genres": [
+        "novela",
+        "realismo-magico",
+        "clasicos"
+      ],
+      "synopsis": "La historia de la familia Buendía a lo largo de siete generaciones en el pueblo de Macondo.",
+      "editions": [
+        {
+          "isbn13": "9788437604947",
+          "isbn10": "843760494X",
+          "publisher": "Cátedra",
+          "edition_name": "Letras Hispánicas",
+          "published_date": "2007",
+          "pages": 496,
+          "chapters": 20,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788437604947-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-12T10:00:00Z"
+        },
+        {
+          "isbn13": "9788420400006",
+          "isbn10": "8420400009",
+          "publisher": "Alfaguara",
+          "edition_name": "Edición conmemorativa",
+          "published_date": "2007",
+          "pages": 752,
+          "chapters": 20,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788420400006-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-12T10:05:00Z"
+        },
+        {
+          "isbn13": "9788497590006",
+          "isbn10": "8497590007",
+          "publisher": "Debolsillo",
+          "edition_name": "Contemporánea",
+          "published_date": "2003",
+          "pages": 471,
+          "chapters": null,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788497590006-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-13T09:00:00Z"
+        },
+        {
+          "isbn13": "9780060883287",
+          "isbn10": "0060883286",
+          "publisher": "Harper Perennial",
+          "edition_name": "Modern Classics",
+          "published_date": "1967",
+          "pages": 417,
+          "chapters": 20,
+          "language": "en",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9780060883287-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-14T09:00:00Z"
+        }
+      ],
+      "in_last_update": false,
+      "main_edition": "9788437604947"
+    },
+    {
+      "id": "6750b1b2c3d4e5f6b0000002",
+      "title": "El amor en los tiempos del cólera",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000001",
+          "name": "Gabriel García Márquez"
+        }
+      ],
+      "genres": [
+        "novela",
+        "clasicos"
+      ],
+      "synopsis": "Florentino Ariza espera más de cincuenta años para declarar de nuevo su amor a Fermina Daza.",
+      "editions": [
+        {
+          "isbn13": "9788497592239",
+          "isbn10": "8497592239",
+          "publisher": "Debolsillo",
+          "edition_name": "Contemporánea",
+          "published_date": "1985",
+          "pages": 496,
+          "chapters": null,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788497592239-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-12T11:00:00Z"
+        }
+      ],
+      "in_last_update": false,
+      "main_edition": "9788497592239"
+    },
+    {
+      "id": "6750b1b2c3d4e5f6b0000003",
+      "title": "La sombra del viento",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000002",
+          "name": "Carlos Ruiz Zafón"
+        }
+      ],
+      "genres": [
+        "novela",
+        "misterio"
+      ],
+      "synopsis": "En la Barcelona de posguerra, Daniel Sempere descubre un libro maldito en el Cementerio de los Libros Olvidados.",
+      "editions": [
+        {
+          "isbn13": "9788408131724",
+          "isbn10": "8408131729",
+          "publisher": "Planeta",
+          "edition_name": "Autores Españoles e Iberoamericanos",
+          "published_date": "2001",
+          "pages": 576,
+          "chapters": null,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788408131724-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-15T10:00:00Z"
+        },
+        {
+          "isbn13": "9780143034902",
+          "isbn10": "0143034901",
+          "publisher": "Penguin Books",
+          "edition_name": null,
+          "published_date": "2005",
+          "pages": 487,
+          "chapters": null,
+          "language": "en",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9780143034902-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-15T10:10:00Z"
+        }
+      ],
+      "in_last_update": false,
+      "main_edition": "9788408131724"
+    },
+    {
+      "id": "6750b1b2c3d4e5f6b0000004",
+      "title": "Don Quijote de la Mancha",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000003",
+          "name": "Miguel de Cervantes"
+        }
+      ],
+      "genres": [
+        "novela",
+        "clasicos"
+      ],
+      "synopsis": "Un hidalgo enloquecido por los libros de caballerías sale a recorrer La Mancha con su escudero Sancho Panza.",
+      "editions": [
+        {
+          "isbn13": "9788420494678",
+          "isbn10": "8420494674",
+          "publisher": "Alfaguara",
+          "edition_name": "Edición del IV Centenario",
+          "published_date": "2004",
+          "pages": 1376,
+          "chapters": 126,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788420494678-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-16T10:00:00Z"
+        },
+        {
+          "isbn13": "9788437602875",
+          "isbn10": "8437602874",
+          "publisher": "Cátedra",
+          "edition_name": "Letras Hispánicas",
+          "published_date": "1605",
+          "pages": 1200,
+          "chapters": 126,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788437602875-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-16T10:30:00Z"
+        }
+      ],
+      "in_last_update": false,
+      "main_edition": "9788420494678"
+    },
+    {
+      "id": "6750b1b2c3d4e5f6b0000005",
+      "title": "1984",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000004",
+          "name": "George Orwell"
+        }
+      ],
+      "genres": [
+        "ciencia-ficcion",
+        "distopia",
+        "clasicos"
+      ],
+      "synopsis": "Winston Smith trabaja para el Partido en un estado vigilado por el Gran Hermano.",
+      "editions": [
+        {
+          "isbn13": "9780451524935",
+          "isbn10": "0451524934",
+          "publisher": "Signet Classics",
+          "edition_name": null,
+          "published_date": "1949",
+          "pages": 328,
+          "chapters": 24,
+          "language": "en",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-17T10:00:00Z"
+        },
+        {
+          "isbn13": "9788499890159",
+          "isbn10": "8499890156",
+          "publisher": "Debolsillo",
+          "edition_name": "Contemporánea",
+          "published_date": "2013",
+          "pages": 352,
+          "chapters": 24,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788499890159-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-17T10:20:00Z"
+        }
+      ],
+      "in_last_update": false,
+      "main_edition": "9780451524935"
+    },
+    {
+      "id": "6750b1b2c3d4e5f6b0000006",
+      "title": "El hobbit",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000005",
+          "name": "J. R. R. Tolkien"
+        }
+      ],
+      "genres": [
+        "fantasia",
+        "clasicos"
+      ],
+      "synopsis": "Bilbo Bolsón se une a trece enanos y al mago Gandalf para recuperar el tesoro custodiado por el dragón Smaug.",
+      "editions": [
+        {
+          "isbn13": "9780547928227",
+          "isbn10": "054792822X",
+          "publisher": "Houghton Mifflin Harcourt",
+          "edition_name": null,
+          "published_date": "1937",
+          "pages": 300,
+          "chapters": 19,
+          "language": "en",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-18T10:00:00Z"
+        },
+        {
+          "isbn13": "9788445000212",
+          "isbn10": "8445000217",
+          "publisher": "Minotauro",
+          "edition_name": null,
+          "published_date": "1982",
+          "pages": 288,
+          "chapters": 19,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788445000212-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-18T10:15:00Z"
+        }
+      ],
+      "in_last_update": false,
+      "main_edition": "9780547928227"
+    },
+    {
+      "id": "6750b1b2c3d4e5f6b0000007",
+      "title": "Dune",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000006",
+          "name": "Frank Herbert"
+        }
+      ],
+      "genres": [
+        "ciencia-ficcion"
+      ],
+      "synopsis": "Paul Atreides llega al desierto de Arrakis, el único planeta donde se produce la especia.",
+      "editions": [
+        {
+          "isbn13": "9780441172719",
+          "isbn10": "0441172717",
+          "publisher": "Ace Books",
+          "edition_name": null,
+          "published_date": "1965",
+          "pages": 617,
+          "chapters": null,
+          "language": "en",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9780441172719-L.jpg",
+          "source": "seed",
+          "added_at": "2026-11-19T10:00:00Z"
+        }
+      ],
+      "in_last_update": false,
+      "main_edition": "9780441172719"
+    },
+    {
+      "id": "6750b1b2c3d4e5f6b0000008",
+      "title": "Patria",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000007",
+          "name": "Fernando Aramburu"
+        }
+      ],
+      "genres": [
+        "novela"
+      ],
+      "synopsis": "Dos familias de un pueblo de Guipúzcoa, separadas por el terrorismo de ETA.",
+      "in_last_update": true,
+      "editions": [
+        {
+          "isbn13": "9788490663196",
+          "isbn10": "849066319X",
+          "publisher": "Tusquets",
+          "edition_name": "Andanzas",
+          "published_date": "2016",
+          "pages": 648,
+          "chapters": 125,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788490663196-L.jpg",
+          "source": "seed",
+          "added_at": "2026-12-14T03:00:00Z"
+        }
+      ],
+      "main_edition": "9788490663196"
+    },
+    {
+      "id": "6750b1b2c3d4e5f6b0000009",
+      "title": "Los pacientes del doctor García",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000008",
+          "name": "Almudena Grandes"
+        }
+      ],
+      "genres": [
+        "novela-historica",
+        "novela"
+      ],
+      "synopsis": "Un médico republicano y un diplomático falangista en la España de posguerra.",
+      "in_last_update": true,
+      "editions": [
+        {
+          "isbn13": "9788490664490",
+          "isbn10": "8490664498",
+          "publisher": "Tusquets",
+          "edition_name": "Andanzas",
+          "published_date": "2017",
+          "pages": 768,
+          "chapters": null,
+          "language": "es",
+          "cover_url": "https://covers.openlibrary.org/b/isbn/9788490664490-L.jpg",
+          "source": "seed",
+          "added_at": "2026-12-14T03:00:00Z"
+        }
+      ],
+      "main_edition": "9788490664490"
+    },
+    {
+      "id": "6750b1b2c3d4e5f6b0000010",
+      "title": "Fortunata y Jacinta",
+      "authors": [
+        {
+          "id": "6750a1b2c3d4e5f6a0000009",
+          "name": "Benito Pérez Galdós"
+        }
+      ],
+      "genres": [
+        "novela",
+        "clasicos"
+      ],
+      "synopsis": null,
+      "editions": [
+        {
+          "isbn13": "9788499999999",
+          "isbn10": "8499999999",
+          "publisher": null,
+          "edition_name": null,
+          "published_date": "1887",
+          "pages": 1104,
+          "chapters": null,
+          "language": "es",
+          "cover_url": null,
+          "source": "seed",
+          "added_at": "2026-11-20T10:00:00Z"
+        }
+      ],
+      "in_last_update": false,
+      "main_edition": "9788499999999"
+    }
+  ]
+}
