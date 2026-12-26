@@ -6,29 +6,65 @@ Django 5.2 + DRF + `django-mongodb-backend` + drf-spectacular, con Python 3.12.
 
 ## Arrancar en local
 
-Hace falta una MongoDB a la que apunte `MONGODB_URI`, porque `runserver` comprueba las
-migraciones al arrancar. Por ejemplo:
+### Con Docker
+
+Levanta el micro y su MongoDB:
 
 ```bash
-docker run -d -p 27017:27017 mongo:7
+cp .env.example .env               # y cambia los CAMBIAME de Django y de MongoDB
+docker compose up --build
 ```
+
+El usuario y la contraseña de `MONGODB_URI` son los mismos que en `MONGO_INITDB_*`. Mejor solo con letras
+y números. Los `CAMBIAME` de "Servicios" todavía no se usan.
+
+En menos de un minuto, `docker compose ps` muestra `app` como `healthy`. El micro queda en el puerto 8001 y
+MongoDB en el 27018; se cambian con `APP_PORT` y `MONGO_PORT`. Auth usa 8000 y 27017 y Catálogo 8001 y 27018,
+para poder tener los dos levantados a la vez.
+
+`docker compose down` lo para; con `-v` borra también los datos.
+
+### Con `runserver`
+
+Para programar sin reconstruir la imagen. Con el `.env` ya creado, levanta solo MongoDB:
+
+```bash
+docker compose up -d db
+```
+
+En el `.env`, cambia `db:27017` por `localhost:27018` en `MONGODB_URI`: el nombre `db` solo existe dentro de
+Docker. Para volver a levantar el micro con Docker, deshaz ese cambio.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-cp .env.example .env
 python manage.py migrate
-python manage.py runserver 8000
+python manage.py runserver 8001
 ```
 
-Swagger en <http://localhost:8000/api/v1/catalogue/docs>. Para las rutas protegidas, pulsa
+Swagger en <http://localhost:8001/api/v1/catalogue/docs>. Para las rutas protegidas, pulsa
 **Authorize** y escribe `dummy-<userId>`, por ejemplo `dummy-u-123`.
+
+### Con el gateway
+
+Lo normal es usar el compose global de [`app`](https://github.com/fis-library/app). Para conectar solo este
+micro, con el [gateway](https://github.com/fis-library/gateway) ya arrancado:
+
+```bash
+docker network connect --alias catalogue buks buks-catalogue-app-1
+curl http://localhost:8080/api/v1/catalogue/health
+```
+
+Hay que repetirlo cada vez que se vuelva a crear el contenedor. CORS lo configura el gateway, no el micro.
 
 ## Variables de entorno
 
-Están todas en [`.env.example`](.env.example), con sus valores por defecto. Con `ENV=prod`,
-`DJANGO_SECRET_KEY` y `MONGODB_URI` son obligatorias.
+Están todas en [`.env.example`](.env.example). Con `ENV=prod`, `DJANGO_SECRET_KEY` y `MONGODB_URI` son
+obligatorias.
+
+La base de datos es la de `MONGODB_DB_NAME`. Si falta, la que lleve `MONGODB_URI` en la ruta y, si no,
+`buks_catalogue`.
 
 ## Endpoints
 
