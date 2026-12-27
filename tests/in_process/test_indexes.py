@@ -34,7 +34,7 @@ def test_isbn_repetido_dentro_del_mismo_libro():
 
 
 def test_escribir_directamente_en_mongo_tampoco_repite():
-    book, other = make_book(), make_book(make_edition(SOMBRA), title="La sombra del viento")
+    book, other = make_book(), make_book(make_edition(SOMBRA, title="La sombra del viento"))
     book.save()
     other.save()
     with pytest.raises(WriteError):
@@ -65,11 +65,16 @@ def test_buscar_por_isbn_usa_el_indice():
 
 def test_indice_de_texto():
     make_book(authors=[AuthorRef(author_id=ObjectId(), name="Gabriel García Márquez")]).save()
-    make_book(make_edition(HARPER), title="La sombra del viento").save()
+    make_book(make_edition(HARPER, title="La sombra del viento")).save()
     assert search("anos") == search("AÑOS") == {"Cien años de soledad"}
     assert search("sombra") == {"La sombra del viento"}
     assert search("garcia") == {"Cien años de soledad"}  # también por autor
     assert search("quijote") == set()
+
+
+def test_un_libro_se_encuentra_por_el_titulo_de_cualquier_edicion():
+    make_book(make_edition(), make_edition(HARPER, title="One Hundred Years of Solitude", language="en")).save()
+    assert search("solitude") == search("soledad") == {"Cien años de soledad"}
 
 
 @pytest.mark.parametrize("language", ["ca", "ja", None])

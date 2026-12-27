@@ -30,6 +30,8 @@ def test_los_datos_opcionales_pueden_faltar():
     {"published_date": "05/2007"},
     {"published_date": "2007-13"},
     {"published_date": "2007\n"},
+    {"title": ""},
+    {"title": "a" * 501},
     {"language": "spa"},
     {"language": "ES"},
     {"pages": 0},
@@ -39,7 +41,7 @@ def test_los_datos_opcionales_pueden_faltar():
 ])
 def test_edicion_no_valida(fields):
     with pytest.raises(ValidationError) as exc:
-        validate(make_book(make_edition(**fields)))
+        validate(make_book(make_edition(**fields), title="Cien años de soledad"))
     assert set(exc.value.message_dict) == {"editions"}
 
 

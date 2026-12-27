@@ -46,6 +46,8 @@ def test_ficha_con_ediciones(client, api):
     dates = [e["publishedDate"] for e in book["editions"]]
     assert dates == sorted(dates, reverse=True)
     assert book["firstPublishedYear"] == 1967
+    assert book["title"] == "Cien años de soledad"
+    assert [e["title"] for e in book["editions"]] == ["Cien años de soledad", "One Hundred Years of Solitude"]
 
 
 def test_ficha_con_datos_que_faltan(client, api):

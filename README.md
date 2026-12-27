@@ -97,6 +97,9 @@ Por qué las ediciones van dentro del libro: [ADR-001](docs/adrs/ADR-001-edicion
 - **Las altas se hacen siempre con [`catalogue/services.py`](catalogue/services.py)** (`create_book` y
   `add_edition`). Normalizan el ISBN, validan y no pisan otras altas. No uses `Book.save()` para añadir
   ediciones.
+- **El título del libro es el de su edición principal**, igual que la portada. Quien da de alta el libro elige
+  esa edición: en español si la hay; si no, en inglés; si no, cualquiera. La búsqueda encuentra el libro por el
+  título de cualquiera de sus ediciones.
 - **`migrate` crea los índices y las reglas** (ISBN único e índice de texto). El usuario de MongoDB necesita
   los roles `readWrite` y `dbAdmin` sobre la base del micro; con solo `readWrite`, `migrate` falla.
 

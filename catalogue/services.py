@@ -27,15 +27,18 @@ def find_edition(isbn):
     return book, next(e for e in book.editions if e.isbn13 == isbn13)
 
 
-def create_book(*, title, edition, authors=(), genres=(), synopsis=None, open_library_id=None):
-    """Crea un libro con su primera edición, que será la principal.
+def create_book(*, edition, authors=(), genres=(), synopsis=None, open_library_id=None):
+    """Crea un libro con su primera edición, que será la principal: de ella salen el título y la portada.
+
+    Quien da de alta elige cuál es: en español si la hay; si no, en inglés; si no, cualquiera. El título no
+    cambia aunque después entren otras ediciones, porque otros micros pueden haberlo copiado.
 
     `authors` son instancias de Author ya guardadas y `genres`, ids de Genre. Si el ISBN ya está en el
     catálogo no crea nada. Si ya existe un libro con ese `open_library_id`, le añade la edición.
     """
     _normalize(edition)
     book = Book(
-        title=title.strip(),
+        title=edition.title,
         authors=[AuthorRef(author_id=a.pk, name=a.name) for a in authors],
         genres=list(genres),
         synopsis=synopsis,
@@ -91,7 +94,8 @@ def add_edition(book_id, edition):
 
 
 def _normalize(edition):
-    """Acepta cualquier forma del ISBN en `isbn13`, o solo `isbn10`, y rellena los dos."""
+    """Acepta cualquier forma del ISBN en `isbn13`, o solo `isbn10`, y rellena los dos. Limpia el título."""
+    edition.title = edition.title.strip()
     edition.isbn13 = to_isbn13(edition.isbn13 or edition.isbn10)
     edition.isbn10 = to_isbn10(edition.isbn13)
 

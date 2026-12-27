@@ -15,14 +15,14 @@ pytestmark = [pytest.mark.mongo, pytest.mark.django_db]
 
 
 def cien_anos(**fields):
-    return create_book(**{"title": "Cien años de soledad", "edition": make_edition(published_date="2007"), **fields})
+    return create_book(**{"edition": make_edition(published_date="2007"), **fields})
 
 
 def test_crear_libro():
     author = Author.objects.create(name="Gabriel García Márquez")
     result = create_book(
-        title=" Cien años de soledad ", authors=[author], genres=["novela", "clasicos"],
-        edition=make_edition(published_date="2007-05", cover_url="https://example.com/a.jpg", pages=496),
+        authors=[author], genres=["novela", "clasicos"],
+        edition=make_edition(title=" Cien años de soledad ", published_date="2007-05", cover_url="https://example.com/a.jpg", pages=496),
     )
     assert result.created == "book"
     book = Book.objects.get(pk=result.book_id)
@@ -36,12 +36,14 @@ def test_crear_libro():
 
 def test_anadir_edicion_actualiza_el_libro():
     book_id = cien_anos().book_id
-    result = add_edition(book_id, make_edition(HARPER, published_date="1967", language="en"))
+    result = add_edition(book_id, make_edition(HARPER, title="One Hundred Years of Solitude",
+                                               published_date="1967", language="en"))
     assert (result.created, result.book_id) == ("edition", book_id)
     book = Book.objects.get(pk=book_id)
     assert [e.isbn13 for e in book.editions] == [CATEDRA, HARPER]
     assert (book.edition_count, book.first_published_year, book.main_edition) == (2, 1967, CATEDRA)
     assert book.editions[1].added_at.tzinfo is not None
+    assert (book.title, book.editions[1].title) == ("Cien años de soledad", "One Hundred Years of Solitude")
 
 
 def test_el_ano_ignora_las_ediciones_sin_fecha():
@@ -55,9 +57,9 @@ def test_el_ano_ignora_las_ediciones_sin_fecha():
 @pytest.mark.parametrize("isbn", ["9788437604947", "978-84-376-0494-7", "84-376-0494-X"])
 def test_un_isbn_que_ya_esta_no_crea_nada(isbn):
     book_id = cien_anos().book_id
-    other_id = create_book(title="La sombra del viento", edition=make_edition(SOMBRA)).book_id
+    other_id = create_book(edition=make_edition(SOMBRA, title="La sombra del viento")).book_id
     for result in (
-        create_book(title="Otro", edition=make_edition(isbn)),
+        create_book(edition=make_edition(isbn, title="Otro")),
         add_edition(book_id, make_edition(isbn)),
         add_edition(other_id, make_edition(isbn)),
     ):
@@ -81,7 +83,7 @@ def test_datos_no_validos_no_guardan_nada():
     with pytest.raises(InvalidIsbn):
         cien_anos(edition=make_edition("9788437604948"))
     with pytest.raises(ValidationError):
-        cien_anos(title="  ")
+        cien_anos(edition=make_edition(title="  "))
     with pytest.raises(ValidationError):
         cien_anos(edition=make_edition(pages=-1))
     assert Book.objects.count() == 0

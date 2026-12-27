@@ -68,6 +68,7 @@ class Edition(EmbeddedModel):
         SEED = "seed"
 
     isbn13 = models.CharField(max_length=13, validators=[validate_isbn13])
+    title = models.CharField(max_length=500, help_text="El de esta edición, en su idioma")
     isbn10 = models.CharField(max_length=10, null=True, blank=True)
     publisher = models.CharField(max_length=300, null=True, blank=True)
     edition_name = models.CharField(max_length=300, null=True, blank=True)
@@ -98,7 +99,7 @@ class Edition(EmbeddedModel):
 
 
 class Book(models.Model):
-    title = models.CharField(max_length=500)
+    title = models.CharField(max_length=500)  # El de la edición principal.
     authors = EmbeddedModelArrayField(AuthorRef, default=list, blank=True)
     genres = ArrayField(models.SlugField(max_length=60), default=list, blank=True,
                         help_text="Ids de Genre; el primero es el principal")

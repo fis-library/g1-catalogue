@@ -38,6 +38,7 @@ class AuthorSerializer(serializers.Serializer):
 class EditionSerializer(serializers.Serializer):
     isbn13 = serializers.CharField()
     isbn10 = serializers.CharField(allow_null=True)
+    title = serializers.CharField(help_text="El de esta edición, en su idioma")
     publisher = serializers.CharField(allow_null=True)
     edition_name = serializers.CharField(allow_null=True)
     published_date = serializers.CharField(allow_null=True, help_text="YYYY, YYYY-MM o YYYY-MM-DD")
