@@ -121,10 +121,14 @@ al arrancar, no llama a ninguna API y no borra nada: si se repite, solo añade l
 En cada libro, la primera edición es la principal: de ella salen el título y la portada. El año del libro
 (`first_published_year`) es el de la obra original y cada edición tiene el suyo en `published_date`.
 
-Los datos se descargaron de [Open Library](https://openlibrary.org) en diciembre de 2026, con algunos títulos
-corregidos a mano y los autores con su nombre en alfabeto latino. Los géneros se calcularon con la clasificación
-Dewey y los temas de cada libro. Las sinopsis son las de Open Library, en el idioma en que estén, y algunas
-pueden tener derechos de autor.
+Son 300 libros con 744 ediciones. 28 libros tienen varias, para probar la ficha y la búsqueda con otros idiomas.
+
+Los datos se descargaron en diciembre de 2026 de [Open Library](https://openlibrary.org). Los años y los nombres
+de los autores son los de [Wikidata](https://www.wikidata.org) cuando los tiene. Los géneros se calcularon con la
+clasificación Dewey y los temas de cada libro, así que alguno puede no encajar. A mano se corrigieron unos 100
+títulos y 33 años; estos últimos, sin contrastar con otra fuente. Las obras antiguas llevan el año de su primera
+edición impresa. Las sinopsis son las de Open Library, en el idioma en que estén, y algunas pueden tener derechos
+de autor.
 
 ## Eventos
 
