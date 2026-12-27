@@ -103,6 +103,29 @@ Por qué las ediciones van dentro del libro: [ADR-001](docs/adrs/ADR-001-edicion
 - **`migrate` crea los índices y las reglas** (ISBN único e índice de texto). El usuario de MongoDB necesita
   los roles `readWrite` y `dbAdmin` sobre la base del micro; con solo `readWrite`, `migrate` falla.
 
+## Datos iniciales
+
+```bash
+python manage.py migrate
+python manage.py seed_catalogue                 # con Docker: docker compose exec app python manage.py ...
+python manage.py seed_catalogue --file otro.json
+```
+
+Carga géneros, autores y libros de [`catalogue/seed/books.json`](catalogue/seed/books.json). No se ejecuta solo
+al arrancar, no llama a ninguna API y no borra nada: si se repite, solo añade lo que falta.
+
+- **Si el JSON está mal formado** o usa un género o un autor que no existe, no escribe nada.
+- **Si un libro no es válido,** avisa, carga los demás y termina con error.
+- **Si un ISBN ya está en otro libro,** avisa y lo omite.
+
+En cada libro, la primera edición es la principal: de ella salen el título y la portada. El año del libro
+(`first_published_year`) es el de la obra original y cada edición tiene el suyo en `published_date`.
+
+Los datos se descargaron de [Open Library](https://openlibrary.org) en diciembre de 2026, con algunos títulos
+corregidos a mano y los autores con su nombre en alfabeto latino. Los géneros se calcularon con la clasificación
+Dewey y los temas de cada libro. Las sinopsis son las de Open Library, en el idioma en que estén, y algunas
+pueden tener derechos de autor.
+
 ## Eventos
 
 Ninguno todavía.
@@ -126,6 +149,8 @@ catalogue/
   services.py        altas de libros y ediciones
   isbn.py            validación y conversión de ISBN
   migrations/        colecciones, índices y reglas
+  seed/              datos iniciales
+  management/        comando seed_catalogue
   views.py           endpoints
   serializers.py     forma de respuestas y parámetros (y del OpenAPI)
   fixtures.py        datos fijos de los stubs
