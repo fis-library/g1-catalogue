@@ -80,7 +80,6 @@ class Edition(EmbeddedModel):
         validators=[RegexValidator(r"^[a-z]{2}\Z")],
     )
     pages = models.IntegerField(null=True, blank=True, validators=[MinValueValidator(1)])
-    chapters = models.IntegerField(null=True, blank=True, validators=[MinValueValidator(1)])
     cover_url = models.URLField(max_length=500, null=True, blank=True)
     source = models.CharField(max_length=20, choices=Source.choices)
     # Sin índice único: aquí `unique=True` se ignoraría. La edición ya se identifica por su ISBN.

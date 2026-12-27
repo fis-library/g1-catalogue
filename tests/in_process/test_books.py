@@ -51,7 +51,6 @@ def test_ficha_con_ediciones(client, api):
 def test_ficha_con_datos_que_faltan(client, api):
     book = client.get(f"{api}/books/{SOMBRA}").json()
     assert book["synopsis"] is None
-    assert book["edition"]["chapters"] is None
 
 
 def test_ficha_inexistente_404(client, api):

@@ -14,7 +14,7 @@ def validate(book):
 
 def test_libro_valido():
     validate(make_book(
-        make_edition(isbn10="843760494X", published_date="2007-05", language="es", pages=496, chapters=20,
+        make_edition(isbn10="843760494X", published_date="2007-05", language="es", pages=496,
                      cover_url="https://covers.openlibrary.org/b/isbn/9788437604947-L.jpg"),
         authors=[AuthorRef(author_id=ObjectId(), name="Gabriel García Márquez")], genres=["realismo-magico"],
     ))
@@ -34,7 +34,6 @@ def test_los_datos_opcionales_pueden_faltar():
     {"language": "ES"},
     {"pages": 0},
     {"pages": -5},
-    {"chapters": 0},
     {"cover_url": "javascript:alert(1)"},
     {"source": "otra"},
 ])

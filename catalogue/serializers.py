@@ -43,7 +43,6 @@ class EditionSerializer(serializers.Serializer):
     published_date = serializers.CharField(allow_null=True, help_text="YYYY, YYYY-MM o YYYY-MM-DD")
     language = serializers.CharField(allow_null=True, help_text="ISO 639-1")
     pages = serializers.IntegerField(allow_null=True)
-    chapters = serializers.IntegerField(allow_null=True)
     cover_url = serializers.URLField(allow_null=True)
     source = serializers.ChoiceField(choices=["openlibrary", "seed"], help_text="De dónde salieron los datos")
     added_at = serializers.DateTimeField()

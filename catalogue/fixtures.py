@@ -10,7 +10,7 @@ ORWELL = {"id": "6750a1b2c3d4e5f6a0000004", "name": "George Orwell"}
 
 
 def _edition(isbn13, isbn10, publisher, published_date, pages, language, added_at,
-             edition_name=None, chapters=None):
+             edition_name=None):
     return {
         "isbn13": isbn13,
         "isbn10": isbn10,
@@ -19,7 +19,6 @@ def _edition(isbn13, isbn10, publisher, published_date, pages, language, added_a
         "published_date": published_date,
         "language": language,
         "pages": pages,
-        "chapters": chapters,
         "cover_url": f"https://covers.openlibrary.org/b/isbn/{isbn13}-L.jpg",
         "source": "seed",
         "added_at": added_at,
@@ -36,10 +35,10 @@ BOOKS = [
         "main_edition": "9788437604947",
         "editions": [
             _edition(isbn13="9788437604947", isbn10="843760494X", publisher="Cátedra",
-                     edition_name="Letras Hispánicas", published_date="2007", pages=496, chapters=20,
+                     edition_name="Letras Hispánicas", published_date="2007", pages=496,
                      language="es", added_at="2026-11-12T10:00:00Z"),
             _edition(isbn13="9780060883287", isbn10="0060883286", publisher="Harper Perennial",
-                     edition_name="Modern Classics", published_date="1967", pages=417, chapters=20,
+                     edition_name="Modern Classics", published_date="1967", pages=417,
                      language="en", added_at="2026-11-14T09:00:00Z"),
         ],
     },
@@ -64,7 +63,7 @@ BOOKS = [
         "main_edition": "9780451524935",
         "editions": [
             _edition(isbn13="9780451524935", isbn10="0451524934", publisher="Signet Classics",
-                     published_date="1949", pages=328, chapters=24, language="en",
+                     published_date="1949", pages=328, language="en",
                      added_at="2026-11-17T10:00:00Z"),
         ],
     },
