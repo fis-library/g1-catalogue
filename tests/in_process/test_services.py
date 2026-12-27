@@ -41,7 +41,7 @@ def test_anadir_edicion_actualiza_el_libro():
     assert (result.created, result.book_id) == ("edition", book_id)
     book = Book.objects.get(pk=book_id)
     assert [e.isbn13 for e in book.editions] == [CATEDRA, HARPER]
-    assert (book.edition_count, book.first_published_year, book.main_edition) == (2, 1967, CATEDRA)
+    assert (book.edition_count, book.first_published_year, book.main_edition) == (2, 2007, CATEDRA)
     assert book.editions[1].added_at.tzinfo is not None
     assert (book.title, book.editions[1].title) == ("Cien años de soledad", "One Hundred Years of Solitude")
 
@@ -92,6 +92,17 @@ def test_datos_no_validos_no_guardan_nada():
     with pytest.raises(ValidationError):
         add_edition(book_id, make_edition(HARPER, published_date="ayer"))
     assert Book.objects.get(pk=book_id).edition_count == 1
+
+
+@pytest.mark.parametrize("original, edition, expected", [
+    (1967, "2007", 1967), (1967, None, 1967), (None, "2007", 2007), (2010, "2007", 2010),
+])
+def test_el_ano_del_libro_es_el_original(original, edition, expected):
+    book_id = cien_anos(first_published_year=original, edition=make_edition(published_date=edition)).book_id
+    assert Book.objects.get(pk=book_id).first_published_year == expected
+    add_edition(book_id, make_edition(HARPER, published_date="1990"))
+    book = Book.objects.get(pk=book_id)
+    assert (book.first_published_year, book.editions[1].published_year) == (expected, 1990)
 
 
 def test_un_texto_con_dolar_se_guarda_tal_cual():

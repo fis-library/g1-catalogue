@@ -108,8 +108,9 @@ class Book(models.Model):
     editions = EmbeddedModelArrayField(Edition)
     main_edition = models.CharField(max_length=13, help_text="ISBN-13 de la primera edición que entró")
 
-    # Salen de las ediciones; los mantiene services.py.
+    # Los mantiene services.py.
     cover_url = models.URLField(max_length=500, null=True, blank=True, help_text="La de la edición principal")
+    # El de la obra original; si no se conoce, el de su primera edición con fecha.
     first_published_year = models.IntegerField(null=True, blank=True)
     edition_count = models.PositiveIntegerField()
 

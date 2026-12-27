@@ -1,0 +1,814 @@
+{
+  "genres": [
+    {
+      "id": "aventuras",
+      "name": "Aventuras"
+    },
+    {
+      "id": "ciencia-ficcion",
+      "name": "Ciencia ficción"
+    },
+    {
+      "id": "fantasia",
+      "name": "Fantasía"
+    },
+    {
+      "id": "humor",
+      "name": "Humor"
+    },
+    {
+      "id": "misterio",
+      "name": "Misterio"
+    },
+    {
+      "id": "novela",
+      "name": "Novela"
+    },
+    {
+      "id": "novela-historica",
+      "name": "Novela histórica"
+    },
+    {
+      "id": "relatos",
+      "name": "Relatos"
+    },
+    {
+      "id": "terror",
+      "name": "Terror"
+    },
+    {
+      "id": "thriller",
+      "name": "Thriller"
+    }
+  ],
+  "authors": [
+    {
+      "open_library_id": "OL27363A",
+      "name": "Gabriel García Márquez"
+    },
+    {
+      "open_library_id": "OL118077A",
+      "name": "George Orwell"
+    },
+    {
+      "open_library_id": "OL2632116A",
+      "name": "Carlos Ruiz Zafón"
+    },
+    {
+      "open_library_id": "OL25712A",
+      "name": "Terry Pratchett"
+    },
+    {
+      "open_library_id": "OL53305A",
+      "name": "Neil Gaiman"
+    },
+    {
+      "open_library_id": "OL22242A",
+      "name": "Fiódor Dostoyevski"
+    },
+    {
+      "open_library_id": "OL120205A",
+      "name": "Marcel Proust"
+    },
+    {
+      "open_library_id": "OL22358A",
+      "name": "Wilkie Collins"
+    },
+    {
+      "open_library_id": "OL13066A",
+      "name": "H. G. Wells"
+    },
+    {
+      "open_library_id": "OL113611A",
+      "name": "Jules Verne"
+    }
+  ],
+  "books": [
+    {
+      "open_library_id": "OL274505W",
+      "authors": [
+        "OL27363A"
+      ],
+      "genres": [
+        "novela"
+      ],
+      "synopsis": "Cien años de soledad es una novela del escritor colombiano Gabriel García Márquez, ganador del Premio Nobel de Literatura en 1982. Es considerada una obra maestra de la literatura hispanoamericana y universal, cumbre del denominado \"realismo mágico\". Es asimismo una de las obras más traducidas y leídas en español. Narra la historia de la familia Buendía a lo largo de siete generaciones en el pueblo ficticio de Macondo.",
+      "first_published_year": 1967,
+      "editions": [
+        {
+          "isbn13": "9788439711087",
+          "title": "Cien años de soledad",
+          "language": "es",
+          "publisher": "Mondadori",
+          "edition_name": "3a ed.",
+          "published_date": "1988",
+          "pages": 456,
+          "cover_url": "https://covers.openlibrary.org/b/id/14359127-L.jpg",
+          "open_library_id": "OL48571928M"
+        },
+        {
+          "isbn13": "9789681315740",
+          "title": "Cien años de soledad",
+          "language": "es",
+          "publisher": "Editorial Diana, S. A.",
+          "edition_name": "31ª impresión, agosto del 2001.",
+          "published_date": "2001",
+          "pages": 432,
+          "cover_url": "https://covers.openlibrary.org/b/id/10463637-L.jpg",
+          "open_library_id": "OL30527559M"
+        },
+        {
+          "isbn13": "9780241971826",
+          "title": "One Hundred Years of Solitude",
+          "language": "en",
+          "publisher": "Easton Press",
+          "edition_name": "Collector's Edition",
+          "published_date": "1998-05-01",
+          "pages": 422,
+          "cover_url": "https://covers.openlibrary.org/b/id/10932501-L.jpg",
+          "open_library_id": "OL32307832M"
+        },
+        {
+          "isbn13": "9783596162505",
+          "title": "Hundert Jahre Einsamkeit",
+          "language": "de",
+          "publisher": "Fischer Taschenbuch Verlag",
+          "edition_name": "11. Auflage",
+          "published_date": "2014-04",
+          "pages": 467,
+          "cover_url": "https://covers.openlibrary.org/b/id/12627383-L.jpg",
+          "open_library_id": "OL37050600M"
+        },
+        {
+          "isbn13": "9787532706907",
+          "title": "Bai nian gu du",
+          "language": "zh",
+          "publisher": "Shanghai yi wen chu ban she",
+          "edition_name": "Di 1 ban",
+          "published_date": "1989",
+          "pages": 386,
+          "cover_url": "https://covers.openlibrary.org/b/id/14831384-L.jpg",
+          "open_library_id": "OL35346764M"
+        },
+        {
+          "isbn13": "9788804809845",
+          "title": "Cent'anni di Solitudine",
+          "language": "it",
+          "publisher": "Mondadori",
+          "edition_name": "Collezione Speciale",
+          "published_date": "2025",
+          "pages": 384,
+          "cover_url": "https://covers.openlibrary.org/b/id/15118452-L.jpg",
+          "open_library_id": "OL60001193M"
+        },
+        {
+          "isbn13": "9782757893272",
+          "title": "Cent ans de solitude",
+          "language": "fr",
+          "publisher": "Éditions du Seuil",
+          "published_date": "2022",
+          "pages": 453,
+          "cover_url": "https://covers.openlibrary.org/b/id/15777441-L.jpg",
+          "open_library_id": "OL64292066M"
+        },
+        {
+          "isbn13": "9785040048274",
+          "title": "Sto let odinochestva",
+          "language": "ru",
+          "publisher": "E ksmo",
+          "published_date": "2001",
+          "pages": 541,
+          "cover_url": "https://covers.openlibrary.org/b/id/10100611-L.jpg",
+          "open_library_id": "OL26302686M"
+        },
+        {
+          "isbn13": "9780241968581",
+          "title": "One Hundred Years of Solitude",
+          "publisher": "Penguin",
+          "published_date": "2014",
+          "pages": 432,
+          "cover_url": "https://covers.openlibrary.org/b/id/7893960-L.jpg",
+          "open_library_id": "OL26214601M"
+        },
+        {
+          "isbn13": "9784105090012",
+          "title": "Hyakunen no kodoku",
+          "language": "ja",
+          "publisher": "Shinchōsha",
+          "published_date": "1972",
+          "pages": 314,
+          "open_library_id": "OL22918063M"
+        },
+        {
+          "isbn13": "9788328706217",
+          "title": "Sto lat samotności",
+          "language": "pl",
+          "publisher": "Warszawskie Wydawnictwo Literackie MUZA",
+          "published_date": "2018",
+          "cover_url": "https://covers.openlibrary.org/b/id/8261111-L.jpg",
+          "open_library_id": "OL26506702M"
+        },
+        {
+          "isbn13": "9788501110367",
+          "title": "Cem Anos De Solidão",
+          "language": "pt",
+          "publisher": "Record",
+          "published_date": "2017-11-13",
+          "cover_url": "https://covers.openlibrary.org/b/id/12369684-L.jpg",
+          "open_library_id": "OL35663961M"
+        }
+      ]
+    },
+    {
+      "open_library_id": "OL1168083W",
+      "authors": [
+        "OL118077A"
+      ],
+      "genres": [
+        "ciencia-ficcion",
+        "relatos"
+      ],
+      "synopsis": "One of the most celebrated classics of the twentieth century, this cautionary tale of a man trapped under the gaze of an authoritarian state is more relevant now than ever before. Winston Smith works in the Ministry of Truth-or Minitrue as it is called in Newspeak-where he alters newspapers and reports to follow the arbitrary dictates of Big Brother's propaganda. Beneath his outward conformity, however, Winston dreams of sharing his treasonable thoughts and breaking through the loneliness in which he lives. Thus, he takes his first dangerous steps, writing a diary of his doubts and then falling in love with a woman of the Party, the beautiful and brave Julia. They know their love is doomed, but Julia says, \"They can make you say anything-anything-but they can't make you believe it.\" But in Oceania, there is no possibility of solidarity, rebellion, or love-and the Party can reach anywhere. \n\n1984 is one of the greatest political novels of the last century, capable of shaking our conscience with its visionary nature. It is both a denunciation of totalitarianism and a strenuous defense of individual integrity. The entire novel focuses on the contradictions of power, the conflict between the individual and society, and the deceptions of utopia. Never before, in the age of the Internet, has it been so surprisingly relevant.",
+      "first_published_year": 1949,
+      "editions": [
+        {
+          "isbn13": "9788446052654",
+          "title": "1984",
+          "language": "es",
+          "publisher": "Ediciones Akal",
+          "edition_name": "1ª edición",
+          "published_date": "2022-09-27",
+          "pages": 352,
+          "cover_url": "https://covers.openlibrary.org/b/id/14059002-L.jpg",
+          "open_library_id": "OL47454867M"
+        },
+        {
+          "isbn13": "9786073844321",
+          "title": "1984",
+          "language": "es",
+          "publisher": "Penguin Random House Grupo Editorial",
+          "published_date": "2024",
+          "pages": 336,
+          "cover_url": "https://covers.openlibrary.org/b/id/15242775-L.jpg",
+          "open_library_id": "OL52231685M"
+        },
+        {
+          "isbn13": "9788194215813",
+          "title": "1984",
+          "language": "en",
+          "publisher": "Books Worldwide",
+          "published_date": "2020",
+          "pages": 262,
+          "cover_url": "https://covers.openlibrary.org/b/id/15196195-L.jpg",
+          "open_library_id": "OL61427489M"
+        },
+        {
+          "isbn13": "9788702291872",
+          "title": "1984",
+          "language": "da",
+          "publisher": "Gyldendal",
+          "edition_name": "11. udgave, 5. oplag",
+          "published_date": "2026",
+          "pages": 332,
+          "cover_url": "https://covers.openlibrary.org/b/id/15258673-L.jpg",
+          "open_library_id": "OL62597712M"
+        },
+        {
+          "isbn13": "9787532747993",
+          "title": "1984",
+          "language": "zh",
+          "publisher": "上海译文出版社",
+          "published_date": "2009-07",
+          "pages": 358,
+          "cover_url": "https://covers.openlibrary.org/b/id/15777296-L.jpg",
+          "open_library_id": "OL64288144M"
+        },
+        {
+          "isbn13": "9789651327759",
+          "title": "1984",
+          "language": "he",
+          "publisher": "Am Oved Books",
+          "published_date": "2019-04-20",
+          "pages": 311,
+          "cover_url": "https://covers.openlibrary.org/b/id/14254419-L.jpg",
+          "open_library_id": "OL47627777M"
+        },
+        {
+          "isbn13": "9781976908712",
+          "title": "1984 (Illustré et Annoté)",
+          "language": "fr",
+          "publisher": "[publisher not identified]",
+          "published_date": "2018",
+          "cover_url": "https://covers.openlibrary.org/b/id/15255382-L.jpg",
+          "open_library_id": "OL46924062M"
+        },
+        {
+          "isbn13": "9786587034201",
+          "title": "1984",
+          "language": "pt",
+          "publisher": "Via Leitura",
+          "published_date": "2019-04-09",
+          "cover_url": "https://covers.openlibrary.org/b/id/13873094-L.jpg",
+          "open_library_id": "OL47323721M"
+        },
+        {
+          "isbn13": "9788374953986",
+          "title": "Rok 1984",
+          "language": "pl",
+          "publisher": "Muza SA",
+          "published_date": "2009",
+          "cover_url": "https://covers.openlibrary.org/b/id/15256088-L.jpg",
+          "open_library_id": "OL53452623M"
+        },
+        {
+          "isbn13": "9788445010273",
+          "title": "1984",
+          "publisher": "Minotauro",
+          "published_date": "2021-07-14",
+          "pages": 400,
+          "cover_url": "https://covers.openlibrary.org/b/id/14119670-L.jpg",
+          "open_library_id": "OL47506754M"
+        },
+        {
+          "isbn13": "9789955131199",
+          "title": "1984 - ieji",
+          "language": "lt",
+          "publisher": "Jotema",
+          "published_date": "2007",
+          "cover_url": "https://covers.openlibrary.org/b/id/15255957-L.jpg",
+          "open_library_id": "OL49238878M"
+        },
+        {
+          "isbn13": "9788423359394",
+          "title": "1984",
+          "language": "es",
+          "publisher": "Booket",
+          "published_date": "2021-03-24",
+          "pages": 400,
+          "cover_url": "https://covers.openlibrary.org/b/id/14157174-L.jpg",
+          "open_library_id": "OL47540119M"
+        },
+        {
+          "isbn13": "9780143425809",
+          "title": "Nineteen Eighty-Four",
+          "language": "en",
+          "publisher": "Penguin Books",
+          "published_date": "2015",
+          "cover_url": "https://covers.openlibrary.org/b/id/15257423-L.jpg",
+          "open_library_id": "OL61722366M"
+        },
+        {
+          "isbn13": "9789571913100",
+          "title": "一九八四",
+          "language": "zh",
+          "publisher": "Dong da tu shu gong si",
+          "edition_name": "Chu ban.",
+          "published_date": "1991",
+          "pages": 354,
+          "open_library_id": "OL62433363M"
+        },
+        {
+          "isbn13": "9782017080251",
+          "title": "1984",
+          "language": "fr",
+          "publisher": "le Livre de poche jeunesse",
+          "published_date": "2021",
+          "pages": 302,
+          "open_library_id": "OL64158615M"
+        },
+        {
+          "isbn13": "9788491117643",
+          "title": "1984",
+          "publisher": "EDICIONES OBELISCO S.L.",
+          "published_date": "2021-08-30",
+          "pages": 400,
+          "cover_url": "https://covers.openlibrary.org/b/id/13451438-L.jpg",
+          "open_library_id": "OL47086090M"
+        },
+        {
+          "isbn13": "9789955135005",
+          "title": "1984-ieji",
+          "language": "lt",
+          "publisher": "Jotema",
+          "published_date": "2015",
+          "cover_url": "https://covers.openlibrary.org/b/id/15257033-L.jpg",
+          "open_library_id": "OL60406447M"
+        },
+        {
+          "isbn13": "9781500143794",
+          "title": "1984",
+          "language": "es",
+          "publisher": "CreateSpace Independent Publishing Platform",
+          "published_date": "2014",
+          "pages": 408,
+          "open_library_id": "OL56223038M"
+        },
+        {
+          "isbn13": "9780451524935",
+          "title": "1984",
+          "language": "en",
+          "publisher": "New American Library",
+          "published_date": "1961",
+          "cover_url": "https://covers.openlibrary.org/b/id/15286255-L.jpg",
+          "open_library_id": "OL63235753M"
+        },
+        {
+          "isbn13": "9787542631466",
+          "title": "Nineteen Eighty-Four",
+          "language": "zh",
+          "publisher": "Shanghai san lian shu dian",
+          "published_date": "2009",
+          "cover_url": "https://covers.openlibrary.org/b/id/15256127-L.jpg",
+          "open_library_id": "OL49667304M"
+        },
+        {
+          "isbn13": "9782072898884",
+          "title": "1984",
+          "language": "fr",
+          "publisher": "Gallimard",
+          "published_date": "2020",
+          "pages": 407,
+          "open_library_id": "OL64088386M"
+        },
+        {
+          "isbn13": "9786071440884",
+          "title": "1984",
+          "publisher": "Mirlo Ediciones",
+          "published_date": "2023",
+          "cover_url": "https://covers.openlibrary.org/b/id/15088440-L.jpg",
+          "open_library_id": "OL59156105M"
+        },
+        {
+          "isbn13": "9781514630419",
+          "title": "1984",
+          "language": "es",
+          "publisher": "CreateSpace Independent Publishing Platform",
+          "published_date": "2015",
+          "pages": 308,
+          "open_library_id": "OL56103219M"
+        },
+        {
+          "isbn13": "9780571394388",
+          "title": "Nineteen Eighty-Four",
+          "language": "en",
+          "publisher": "Faber & Faber, Limited",
+          "published_date": "2025",
+          "pages": 368,
+          "open_library_id": "OL60853298M"
+        },
+        {
+          "isbn13": "9787553415253",
+          "title": "1984",
+          "language": "zh",
+          "publisher": "Ji lin chu ban ji tuan you xian ze ren gong si",
+          "published_date": "2013",
+          "cover_url": "https://covers.openlibrary.org/b/id/15255992-L.jpg",
+          "open_library_id": "OL49811903M"
+        }
+      ]
+    },
+    {
+      "open_library_id": "OL278437W",
+      "authors": [
+        "OL2632116A"
+      ],
+      "genres": [
+        "thriller"
+      ],
+      "synopsis": "Un amanecer de 1945, un muchacho es conducido por su padre a un misterioso lugar oculto en el corazón de la ciudad vieja: el Cementerio de los Libros Olvidados. Allí, Daniel Sempere encuentra un libro maldito que cambia el rumbo de su vida y le arrastra a un laberinto de intrigas y secretos enterrados en el alma oscura de la ciudad. La Sombra del Viento es un misterio literario ambientado en la Barcelona de la primera mitad del siglo xx, desde los últimos esplendores del Modernismo hasta las tinieblas de la posguerra.\n\nAunando las técnicas del relato de intriga y suspense, la novela histórica y la comedia de costumbres, La Sombra del Viento es sobre todo una trágica historia de amor cuyo eco se proyecta a través del tiempo. Con gran fuerza narrativa, el autor entrelaza tramas y enigmas a modo de muñecas rusas en un inolvidable relato sobre los secretos del corazón y el embrujo de los libros cuya intriga se mantiene hasta la última página.\n\nTodavía recuerdo aquel amanecer en que mi padre me llevó por primera vez a visitar El Cementerio de los Libros Olvidados",
+      "first_published_year": 2001,
+      "editions": [
+        {
+          "isbn13": "9780974872407",
+          "title": "La sombra del viento",
+          "language": "es",
+          "publisher": "Planeta",
+          "edition_name": "Primera reimpresison",
+          "published_date": "2004-03",
+          "pages": 478,
+          "cover_url": "https://covers.openlibrary.org/b/id/10107644-L.jpg",
+          "open_library_id": "OL23038029M"
+        },
+        {
+          "isbn13": "9788408038818",
+          "title": "La sombra del viento",
+          "language": "es",
+          "publisher": "Planeta",
+          "edition_name": "2nd edition",
+          "published_date": "2001-09",
+          "pages": 575,
+          "cover_url": "https://covers.openlibrary.org/b/id/4902494-L.jpg",
+          "open_library_id": "OL9116166M"
+        },
+        {
+          "isbn13": "9780143034902",
+          "title": "The Shadow of the Wind",
+          "language": "en",
+          "publisher": "Penguin Books",
+          "edition_name": "13th printing",
+          "published_date": "2005",
+          "pages": 486,
+          "cover_url": "https://covers.openlibrary.org/b/id/9274825-L.jpg",
+          "open_library_id": "OL16359026M"
+        },
+        {
+          "isbn13": "9783518458006",
+          "title": "Der Schatten des Windes",
+          "language": "de",
+          "publisher": "Suhrkamp",
+          "edition_name": "2. Auflage",
+          "published_date": "2005",
+          "pages": 562,
+          "cover_url": "https://covers.openlibrary.org/b/id/15161017-L.jpg",
+          "open_library_id": "OL61097623M"
+        },
+        {
+          "isbn13": "9788205335578",
+          "title": "Vindens Skygge",
+          "language": "no",
+          "publisher": "Gyldendal",
+          "edition_name": "I Gyldendal Pocket",
+          "published_date": "2005",
+          "pages": 479,
+          "cover_url": "https://covers.openlibrary.org/b/id/12631323-L.jpg",
+          "open_library_id": "OL13182305M"
+        },
+        {
+          "isbn13": "9788373198883",
+          "title": "Cień wiatru",
+          "language": "pl",
+          "publisher": "Warszawskie Wydawn. Literackie Muza SA",
+          "edition_name": "Wyd. 2.",
+          "published_date": "2005",
+          "pages": 514,
+          "cover_url": "https://covers.openlibrary.org/b/id/12659511-L.jpg",
+          "open_library_id": "OL37745588M"
+        },
+        {
+          "isbn13": "9782246631613",
+          "title": "L'ombre du vent",
+          "language": "fr",
+          "publisher": "Bernard Grasset",
+          "published_date": "2004-09",
+          "pages": 527,
+          "cover_url": "https://covers.openlibrary.org/b/id/10833361-L.jpg",
+          "open_library_id": "OL32174489M"
+        },
+        {
+          "isbn13": "9784087605082",
+          "title": "風の影",
+          "language": "ja",
+          "publisher": "Shu eisha",
+          "edition_name": "Dai 1 satsu",
+          "published_date": "2006",
+          "cover_url": "https://covers.openlibrary.org/b/id/13186040-L.jpg",
+          "open_library_id": "OL26341463M"
+        },
+        {
+          "isbn13": "9788560280094",
+          "title": "A Sombra do Vento",
+          "language": "pt",
+          "publisher": "Suma de Letras",
+          "published_date": "2009-10-23",
+          "pages": 399,
+          "cover_url": "https://covers.openlibrary.org/b/id/10489212-L.jpg",
+          "open_library_id": "OL30691932M"
+        },
+        {
+          "isbn13": "9788804546436",
+          "title": "L'ombra del vento",
+          "language": "it",
+          "publisher": "Mondadori",
+          "published_date": "2008",
+          "pages": 586,
+          "cover_url": "https://covers.openlibrary.org/b/id/14492031-L.jpg",
+          "open_library_id": "OL47691809M"
+        }
+      ]
+    },
+    {
+      "open_library_id": "OL453936W",
+      "authors": [
+        "OL25712A",
+        "OL53305A"
+      ],
+      "genres": [
+        "fantasia",
+        "humor"
+      ],
+      "synopsis": "Armageddon only happens once, you know. They don't let you go around again until you get it right.\n\nAccording to the Nice and Accurate Prophecies of Agnes Nutter, Witch - the world's only totally reliable guide to the future, written in 1655, before she exploded - the world will end on a Saturday.\n\nNext Saturday, in fact. Just after tea...\n\nPeople have been predicting the end of the world almost from its very beginning, so it's only natural to be sceptical when a new date is set for Judgement Day.\n\nThis time though, the armies of Good and Evil really do appear to be massing. The four Bikers of the Apocalypse are hitting the road. But both the angels and demons - well, one fast-living demon and a somewhat fussy angel - would quite like the Rapture not to happen.\n\nOh, and someone seems to have misplaced the Antichrist...",
+      "first_published_year": 1990,
+      "editions": [
+        {
+          "isbn13": "9781594970986",
+          "title": "Buenos presagios",
+          "language": "es",
+          "publisher": "Public Square Books",
+          "published_date": "2005-04-25",
+          "pages": 318,
+          "cover_url": "https://covers.openlibrary.org/b/id/873613-L.jpg",
+          "open_library_id": "OL8880058M"
+        },
+        {
+          "isbn13": "9788445006474",
+          "title": "Buenos presagios",
+          "language": "es",
+          "publisher": "Minotauro",
+          "published_date": "2019-04-02",
+          "pages": 400,
+          "cover_url": "https://covers.openlibrary.org/b/id/14119554-L.jpg",
+          "open_library_id": "OL47506650M"
+        },
+        {
+          "isbn13": "9780060853976",
+          "title": "Good Omens",
+          "language": "en",
+          "publisher": "Harper Paperbacks",
+          "edition_name": "Reprint edition",
+          "published_date": "2007-08-07",
+          "pages": 400,
+          "cover_url": "https://covers.openlibrary.org/b/id/4941765-L.jpg",
+          "open_library_id": "OL9237851M"
+        },
+        {
+          "isbn13": "9786558380764",
+          "title": "Good Omens",
+          "language": "pt",
+          "publisher": "Bertrand Brasil",
+          "edition_name": "Edição de Luxo Ilustrada",
+          "published_date": "2022-11-21",
+          "pages": 490,
+          "cover_url": "https://covers.openlibrary.org/b/id/15273165-L.jpg",
+          "open_library_id": "OL47323681M"
+        },
+        {
+          "isbn13": "9782277238928",
+          "title": "De Bons Presages",
+          "language": "fr",
+          "publisher": "Editions 84",
+          "published_date": "1997-11-18",
+          "pages": 439,
+          "cover_url": "https://covers.openlibrary.org/b/id/981354-L.jpg",
+          "open_library_id": "OL8910327M"
+        },
+        {
+          "isbn13": "9783492285056",
+          "title": "Ein gutes Omen",
+          "language": "de",
+          "publisher": "Piper",
+          "published_date": "2005-05-01",
+          "pages": 460,
+          "cover_url": "https://covers.openlibrary.org/b/id/14573018-L.jpg",
+          "open_library_id": "OL50567192M"
+        },
+        {
+          "isbn13": "9785041604820",
+          "title": "Blagie znamenija",
+          "language": "ru",
+          "publisher": "Eksmo",
+          "published_date": "2022-04-04",
+          "pages": 512,
+          "cover_url": "https://covers.openlibrary.org/b/id/13823593-L.jpg",
+          "open_library_id": "OL47317497M"
+        },
+        {
+          "isbn13": "9786053751830",
+          "title": "Kiyamet Gösterisi",
+          "language": "tr",
+          "publisher": "Ithaki Yayinlari",
+          "published_date": "2012-10-17",
+          "pages": 416,
+          "cover_url": "https://covers.openlibrary.org/b/id/12126116-L.jpg",
+          "open_library_id": "OL35315365M"
+        }
+      ]
+    },
+    {
+      "open_library_id": "OL21025633W",
+      "authors": [
+        "OL22242A"
+      ],
+      "genres": [
+        "novela-historica"
+      ],
+      "first_published_year": 1864,
+      "editions": [
+        {
+          "isbn13": "9789871139248",
+          "title": "Memorias del subsuelo",
+          "language": "es",
+          "publisher": "Quadrata",
+          "published_date": "2004-06",
+          "cover_url": "https://covers.openlibrary.org/b/id/15634665-L.jpg",
+          "open_library_id": "OL13196379M"
+        }
+      ]
+    },
+    {
+      "open_library_id": "OL1190289W",
+      "authors": [
+        "OL120205A"
+      ],
+      "genres": [
+        "novela"
+      ],
+      "first_published_year": 1914,
+      "editions": [
+        {
+          "isbn13": "9798723121225",
+          "title": "En busca del tiempo perdido",
+          "language": "es",
+          "publisher": "Independently Published",
+          "published_date": "2021",
+          "open_library_id": "OL48290498M"
+        }
+      ]
+    },
+    {
+      "open_library_id": "OL176045W",
+      "authors": [
+        "OL22358A"
+      ],
+      "genres": [
+        "thriller",
+        "misterio"
+      ],
+      "first_published_year": 1800,
+      "editions": [
+        {
+          "isbn13": "9788417181451",
+          "title": "La mujer de blanco",
+          "language": "es",
+          "publisher": "Navona",
+          "cover_url": "https://covers.openlibrary.org/b/id/13546336-L.jpg",
+          "open_library_id": "OL47145776M"
+        }
+      ]
+    },
+    {
+      "open_library_id": "OL52267W",
+      "authors": [
+        "OL13066A"
+      ],
+      "genres": [
+        "ciencia-ficcion",
+        "aventuras"
+      ],
+      "first_published_year": 1895,
+      "editions": [
+        {
+          "isbn13": "9788415988762",
+          "title": "La máquina del tiempo",
+          "language": "es",
+          "publisher": "Sportula",
+          "published_date": "2015",
+          "cover_url": "https://covers.openlibrary.org/b/id/15063864-L.jpg",
+          "open_library_id": "OL39200420M"
+        }
+      ]
+    },
+    {
+      "open_library_id": "OL52266W",
+      "authors": [
+        "OL13066A"
+      ],
+      "genres": [
+        "ciencia-ficcion",
+        "terror"
+      ],
+      "first_published_year": 1897,
+      "editions": [
+        {
+          "isbn13": "9789500285988",
+          "title": "El hombre invisible",
+          "language": "es",
+          "publisher": "El Ateneo",
+          "published_date": "2001-03",
+          "cover_url": "https://covers.openlibrary.org/b/id/3344232-L.jpg",
+          "open_library_id": "OL12951843M"
+        }
+      ]
+    },
+    {
+      "open_library_id": "OL1100007W",
+      "authors": [
+        "OL113611A"
+      ],
+      "genres": [
+        "aventuras",
+        "fantasia"
+      ],
+      "first_published_year": 1872,
+      "editions": [
+        {
+          "isbn13": "9780965079341",
+          "title": "La vuelta al mundo en 80 días",
+          "language": "es",
+          "published_date": "2005",
+          "cover_url": "https://covers.openlibrary.org/b/id/15119194-L.jpg",
+          "open_library_id": "OL25845700M"
+        }
+      ]
+    }
+  ]
+}
