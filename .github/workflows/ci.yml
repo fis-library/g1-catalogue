@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  ci:
+    uses: fis-library/ci/.github/workflows/django-service.yml@main
+    with:
+      push-image: ${{ github.event_name == 'push' }}
+      lint-command: ruff check . && python manage.py spectacular --validate --fail-on-warn --file /dev/null
+      in-process-command: python -m pytest tests/in_process

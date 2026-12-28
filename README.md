@@ -144,6 +144,11 @@ pytest -m "not mongo and not e2e"   # solo los que no lo necesitan
 Los que llevan la marca `mongo` usan la base `test_<nombre>`, que se crea y se borra sola. Con `ENV=ci`
 fallan si no hay MongoDB, en vez de saltarse.
 
+Antes de subir cambios, pasa también el lint: `ruff check .` (con `--fix` arregla lo que puede).
+
+La CI ([`ci.yml`](.github/workflows/ci.yml)) pasa el lint, la validación del OpenAPI y los tests in-process en cada PR
+y en cada push a `develop` o `main`. En esos push, si todo está en verde, publica la imagen en GHCR.
+
 ## Estructura
 
 ```

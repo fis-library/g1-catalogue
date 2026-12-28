@@ -1,0 +1,6 @@
+# Las migraciones las genera Django: no se revisan.
+extend-exclude = ["**/migrations"]
+
+[lint]
+# Django y DRF usan listas como atributos de clase (Meta.ordering, Meta.fields, permission_classes...)
+extend-ignore = ["RUF012"]
