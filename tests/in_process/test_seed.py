@@ -119,7 +119,7 @@ def test_un_isbn_de_otro_libro_no_mezcla_las_ediciones(seed, data, main):
 
 
 @pytest.mark.parametrize("fields", [
-    {"isbn13": "9788437604948"}, {"isbn13": None}, {"title": " "}, {"published_date": "ayer"},
+    {"isbn13": "9788437604948"}, {"isbn13": None}, {"title": " "}, {"title": None}, {"published_date": "ayer"},
     {"language": "spa"}, {"pages": 0}, {"cover_url": "portada.jpg"}, {"chapters": 20},
 ])
 def test_un_libro_no_valido_no_se_guarda_ni_frena_a_los_demas(seed, data, fields):
@@ -147,6 +147,7 @@ def test_una_edicion_sin_titulo_se_avisa(seed, data):
 @pytest.mark.parametrize("fields, message", [
     ({"genres": ["novela", "inventado"]}, "géneros que no existen: inventado"),
     ({"authors": ["OL9A"]}, "autores que no existen: OL9A"),
+    ({"open_library_id": None}, "sin `open_library_id`"),
     ({"editions": []}, "no tiene ediciones"),
     ({"editions": ["9788408131724"]}, "lista de objetos"),
 ])

@@ -33,7 +33,7 @@ class Command(BaseCommand):
         for book in data["books"]:
             try:
                 created += self.load_book(book, authors)
-            except (InvalidIsbn, ValidationError, TypeError) as exc:
+            except (InvalidIsbn, ValidationError, TypeError, AttributeError) as exc:
                 failed += 1
                 reason = "; ".join(exc.messages) if isinstance(exc, ValidationError) else exc
                 self.stderr.write(f"No se ha cargado {book['open_library_id']}: {reason}")
@@ -90,6 +90,8 @@ def read(path):
         problems = []
         for book in data["books"]:
             work_id = book["open_library_id"]
+            if not work_id:  # Sin id no se reconoce el libro al repetir la carga, y se mezclaría con otros.
+                problems.append("Hay un libro sin `open_library_id`")
             if unknown := set(book["genres"]) - genres:
                 problems.append(f"{work_id}: géneros que no existen: {', '.join(sorted(unknown))}")
             if unknown := set(book["authors"]) - authors:
