@@ -7,7 +7,9 @@ TEXT_INDEX = "books_text"
 def rebuild(schema_editor, weights):
     books = schema_editor.connection.database["books"]
     # MongoDB solo admite un índice de texto por colección, así que hay que borrar el anterior.
-    books.drop_index(TEXT_INDEX)
+    # Puede faltar si una ejecución anterior se cortó justo después de borrarlo.
+    if TEXT_INDEX in books.index_information():
+        books.drop_index(TEXT_INDEX)
     books.create_index(
         [(field, "text") for field in weights],
         name=TEXT_INDEX,

@@ -95,5 +95,15 @@ def test_la_migracion_de_indices_se_puede_deshacer():
     assert {"books_text", "books_editions_isbn13_uniq"} <= set(books().index_information())
 
 
+@pytest.mark.django_db(transaction=True)
+def test_la_migracion_del_indice_de_texto_se_recupera_de_un_corte():
+    try:
+        call_command("migrate", "catalogue", "0002", verbosity=0)
+        books().drop_index("books_text")  # como si se hubiera parado entre borrar el índice y crearlo
+    finally:
+        call_command("migrate", "catalogue", verbosity=0)
+    assert "editions.title" in books().index_information()["books_text"]["weights"]
+
+
 def test_solo_se_crean_las_colecciones_del_modelo():
     assert set(connection.database.list_collection_names()) == {"authors", "books", "genres", "django_migrations"}
