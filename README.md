@@ -97,8 +97,38 @@ Por qué las ediciones van dentro del libro: [ADR-001](docs/adrs/ADR-001-edicion
 - **Las altas se hacen siempre con [`catalogue/services.py`](catalogue/services.py)** (`create_book` y
   `add_edition`). Normalizan el ISBN, validan y no pisan otras altas. No uses `Book.save()` para añadir
   ediciones.
+- **El título del libro es el de su edición principal**, igual que la portada. Quien da de alta el libro elige
+  esa edición: en español si la hay; si no, en inglés; si no, cualquiera. La búsqueda encuentra el libro por el
+  título de cualquiera de sus ediciones.
 - **`migrate` crea los índices y las reglas** (ISBN único e índice de texto). El usuario de MongoDB necesita
   los roles `readWrite` y `dbAdmin` sobre la base del micro; con solo `readWrite`, `migrate` falla.
+
+## Datos iniciales
+
+```bash
+python manage.py migrate
+python manage.py seed_catalogue                 # con Docker: docker compose exec app python manage.py ...
+python manage.py seed_catalogue --file otro.json
+```
+
+Carga géneros, autores y libros de [`catalogue/seed/books.json`](catalogue/seed/books.json). No se ejecuta solo
+al arrancar, no llama a ninguna API y no borra nada: si se repite, solo añade lo que falta.
+
+- **Si el JSON está mal formado** o usa un género o un autor que no existe, no escribe nada.
+- **Si un libro no es válido,** avisa, carga los demás y termina con error.
+- **Si un ISBN ya está en otro libro,** avisa y lo omite.
+
+En cada libro, la primera edición es la principal: de ella salen el título y la portada. El año del libro
+(`first_published_year`) es el de la obra original y cada edición tiene el suyo en `published_date`.
+
+Son 300 libros con 743 ediciones. 28 libros tienen varias, para probar la ficha y la búsqueda con otros idiomas.
+
+Los datos se descargaron en diciembre de 2026 de [Open Library](https://openlibrary.org). Los años y los nombres
+de los autores son los de [Wikidata](https://www.wikidata.org) cuando los tiene. Los géneros se calcularon con la
+clasificación Dewey y los temas de cada libro, así que alguno puede no encajar. A mano se corrigieron unos 100
+títulos y 33 años; estos últimos, sin contrastar con otra fuente. Las obras antiguas llevan el año de su primera
+edición impresa. Las sinopsis son las de Open Library, en el idioma en que estén, y algunas pueden tener derechos
+de autor.
 
 ## Eventos
 
@@ -123,6 +153,8 @@ catalogue/
   services.py        altas de libros y ediciones
   isbn.py            validación y conversión de ISBN
   migrations/        colecciones, índices y reglas
+  seed/              datos iniciales
+  management/        comando seed_catalogue
   views.py           endpoints
   serializers.py     forma de respuestas y parámetros (y del OpenAPI)
   fixtures.py        datos fijos de los stubs

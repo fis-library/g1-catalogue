@@ -7,13 +7,13 @@ SOMBRA = "9788408131724"
 
 
 def make_edition(isbn13=CATEDRA, **fields):
-    return Edition(**{"isbn13": isbn13, "source": "seed", **fields})
+    return Edition(**{"isbn13": isbn13, "title": "Cien años de soledad", "source": "seed", **fields})
 
 
 def make_book(*editions, **fields):
     """Libro sin guardar y sin pasar por services.py."""
     editions = list(editions) or [make_edition()]
-    return Book(**{"title": "Cien años de soledad", "editions": editions, "main_edition": editions[0].isbn13,
+    return Book(**{"title": editions[0].title if editions else "Cien años de soledad", "editions": editions, "main_edition": editions[0].isbn13,
                    "edition_count": len(editions), **fields})
 
 

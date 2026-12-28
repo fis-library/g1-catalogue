@@ -68,6 +68,7 @@ class Edition(EmbeddedModel):
         SEED = "seed"
 
     isbn13 = models.CharField(max_length=13, validators=[validate_isbn13])
+    title = models.CharField(max_length=500, help_text="El de esta edición, en su idioma")
     isbn10 = models.CharField(max_length=10, null=True, blank=True)
     publisher = models.CharField(max_length=300, null=True, blank=True)
     edition_name = models.CharField(max_length=300, null=True, blank=True)
@@ -80,7 +81,6 @@ class Edition(EmbeddedModel):
         validators=[RegexValidator(r"^[a-z]{2}\Z")],
     )
     pages = models.IntegerField(null=True, blank=True, validators=[MinValueValidator(1)])
-    chapters = models.IntegerField(null=True, blank=True, validators=[MinValueValidator(1)])
     cover_url = models.URLField(max_length=500, null=True, blank=True)
     source = models.CharField(max_length=20, choices=Source.choices)
     # Sin índice único: aquí `unique=True` se ignoraría. La edición ya se identifica por su ISBN.
@@ -99,7 +99,7 @@ class Edition(EmbeddedModel):
 
 
 class Book(models.Model):
-    title = models.CharField(max_length=500)
+    title = models.CharField(max_length=500)  # El de la edición principal.
     authors = EmbeddedModelArrayField(AuthorRef, default=list, blank=True)
     genres = ArrayField(models.SlugField(max_length=60), default=list, blank=True,
                         help_text="Ids de Genre; el primero es el principal")
@@ -108,8 +108,9 @@ class Book(models.Model):
     editions = EmbeddedModelArrayField(Edition)
     main_edition = models.CharField(max_length=13, help_text="ISBN-13 de la primera edición que entró")
 
-    # Salen de las ediciones; los mantiene services.py.
+    # Los mantiene services.py.
     cover_url = models.URLField(max_length=500, null=True, blank=True, help_text="La de la edición principal")
+    # El de la obra original; si no se conoce, el de su primera edición con fecha.
     first_published_year = models.IntegerField(null=True, blank=True)
     edition_count = models.PositiveIntegerField()
 

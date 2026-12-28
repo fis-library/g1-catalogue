@@ -27,15 +27,22 @@ def find_edition(isbn):
     return book, next(e for e in book.editions if e.isbn13 == isbn13)
 
 
-def create_book(*, title, edition, authors=(), genres=(), synopsis=None, open_library_id=None):
-    """Crea un libro con su primera edición, que será la principal.
+def create_book(*, edition, authors=(), genres=(), synopsis=None, first_published_year=None,
+                open_library_id=None):
+    """Crea un libro con su primera edición, que será la principal: de ella salen el título y la portada.
+
+    Quien da de alta elige cuál es: en español si la hay; si no, en inglés; si no, cualquiera. El título no
+    cambia aunque después entren otras ediciones, porque otros micros pueden haberlo copiado.
+
+    `first_published_year` es el año de la primera publicación de la obra. Si no se conoce, vale el de su
+    primera edición con fecha. Una vez guardado no cambia.
 
     `authors` son instancias de Author ya guardadas y `genres`, ids de Genre. Si el ISBN ya está en el
     catálogo no crea nada. Si ya existe un libro con ese `open_library_id`, le añade la edición.
     """
-    _normalize(edition)
+    prepare_edition(edition)
     book = Book(
-        title=title.strip(),
+        title=edition.title,
         authors=[AuthorRef(author_id=a.pk, name=a.name) for a in authors],
         genres=list(genres),
         synopsis=synopsis,
@@ -43,7 +50,7 @@ def create_book(*, title, edition, authors=(), genres=(), synopsis=None, open_li
         editions=[edition],
         main_edition=edition.isbn13,
         cover_url=edition.cover_url,
-        first_published_year=edition.published_year,
+        first_published_year=first_published_year or edition.published_year,
         edition_count=1,
     )
     # La unicidad la comprueba la base de datos al guardar, que es lo único fiable si hay altas a la vez.
@@ -61,13 +68,12 @@ def create_book(*, title, edition, authors=(), genres=(), synopsis=None, open_li
 
 
 def add_edition(book_id, edition):
-    """Añade una edición a un libro y actualiza su año y su número de ediciones.
+    """Añade una edición a un libro y actualiza su número de ediciones, y su año si no tenía.
 
     Si el ISBN ya está en el catálogo, en este libro o en otro, no cambia nada. Lanza Book.DoesNotExist
     si no hay ningún libro con ese id.
     """
-    _normalize(edition)
-    edition.full_clean()
+    prepare_edition(edition)
     document = Book._meta.get_field("editions").get_db_prep_save([edition], connection)[0]
     try:
         result = connection.get_collection(Book._meta.db_table).update_one(
@@ -76,8 +82,7 @@ def add_edition(book_id, edition):
                 {"$set": {"editions": {"$concatArrays": ["$editions", [{"$literal": document}]]}}},
                 {"$set": {
                     "edition_count": {"$size": "$editions"},
-                    # $min ignora los nulos.
-                    "first_published_year": {"$min": ["$first_published_year", edition.published_year]},
+                    "first_published_year": {"$ifNull": ["$first_published_year", edition.published_year]},
                 }},
             ],
         )
@@ -90,10 +95,15 @@ def add_edition(book_id, edition):
     raise Book.DoesNotExist(f"No hay ningún libro con id {book_id}")
 
 
-def _normalize(edition):
-    """Acepta cualquier forma del ISBN en `isbn13`, o solo `isbn10`, y rellena los dos."""
+def prepare_edition(edition):
+    """Normaliza la edición y la valida. Lanza InvalidIsbn o ValidationError.
+
+    Acepta cualquier forma del ISBN en `isbn13`, o solo `isbn10`, y rellena los dos.
+    """
+    edition.title = edition.title.strip()
     edition.isbn13 = to_isbn13(edition.isbn13 or edition.isbn10)
     edition.isbn10 = to_isbn10(edition.isbn13)
+    edition.full_clean()
 
 
 def _already_there(isbn13):

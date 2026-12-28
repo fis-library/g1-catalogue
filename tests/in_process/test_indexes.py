@@ -34,7 +34,7 @@ def test_isbn_repetido_dentro_del_mismo_libro():
 
 
 def test_escribir_directamente_en_mongo_tampoco_repite():
-    book, other = make_book(), make_book(make_edition(SOMBRA), title="La sombra del viento")
+    book, other = make_book(), make_book(make_edition(SOMBRA, title="La sombra del viento"))
     book.save()
     other.save()
     with pytest.raises(WriteError):
@@ -65,11 +65,16 @@ def test_buscar_por_isbn_usa_el_indice():
 
 def test_indice_de_texto():
     make_book(authors=[AuthorRef(author_id=ObjectId(), name="Gabriel García Márquez")]).save()
-    make_book(make_edition(HARPER), title="La sombra del viento").save()
+    make_book(make_edition(HARPER, title="La sombra del viento")).save()
     assert search("anos") == search("AÑOS") == {"Cien años de soledad"}
     assert search("sombra") == {"La sombra del viento"}
     assert search("garcia") == {"Cien años de soledad"}  # también por autor
     assert search("quijote") == set()
+
+
+def test_un_libro_se_encuentra_por_el_titulo_de_cualquier_edicion():
+    make_book(make_edition(), make_edition(HARPER, title="One Hundred Years of Solitude", language="en")).save()
+    assert search("solitude") == search("soledad") == {"Cien años de soledad"}
 
 
 @pytest.mark.parametrize("language", ["ca", "ja", None])
@@ -88,6 +93,16 @@ def test_la_migracion_de_indices_se_puede_deshacer():
     finally:
         call_command("migrate", "catalogue", verbosity=0)
     assert {"books_text", "books_editions_isbn13_uniq"} <= set(books().index_information())
+
+
+@pytest.mark.django_db(transaction=True)
+def test_la_migracion_del_indice_de_texto_se_recupera_de_un_corte():
+    try:
+        call_command("migrate", "catalogue", "0002", verbosity=0)
+        books().drop_index("books_text")  # como si se hubiera parado entre borrar el índice y crearlo
+    finally:
+        call_command("migrate", "catalogue", verbosity=0)
+    assert "editions.title" in books().index_information()["books_text"]["weights"]
 
 
 def test_solo_se_crean_las_colecciones_del_modelo():
