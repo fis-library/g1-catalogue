@@ -4665,7 +4665,7 @@
         },
         {
           "isbn13": "9781517451240",
-          "title": "L'Étranger (French Edition)",
+          "title": "L'Étranger",
           "language": "fr",
           "publisher": "CreateSpace Independent Publishing Platform",
           "published_date": "2015",
@@ -5525,16 +5525,6 @@
           "pages": 496,
           "cover_url": "https://covers.openlibrary.org/b/id/10872741-L.jpg",
           "open_library_id": "OL25645507M"
-        },
-        {
-          "isbn13": "9788418006814",
-          "title": "Sapiens, Una historia gráfica",
-          "language": "es",
-          "publisher": "Debate",
-          "published_date": "2021-01-19",
-          "pages": 256,
-          "cover_url": "https://covers.openlibrary.org/b/id/10540490-L.jpg",
-          "open_library_id": "OL31849475M"
         },
         {
           "isbn13": "9780062316097",

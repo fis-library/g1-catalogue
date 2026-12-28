@@ -121,7 +121,7 @@ al arrancar, no llama a ninguna API y no borra nada: si se repite, solo añade l
 En cada libro, la primera edición es la principal: de ella salen el título y la portada. El año del libro
 (`first_published_year`) es el de la obra original y cada edición tiene el suyo en `published_date`.
 
-Son 300 libros con 744 ediciones. 28 libros tienen varias, para probar la ficha y la búsqueda con otros idiomas.
+Son 300 libros con 743 ediciones. 28 libros tienen varias, para probar la ficha y la búsqueda con otros idiomas.
 
 Los datos se descargaron en diciembre de 2026 de [Open Library](https://openlibrary.org). Los años y los nombres
 de los autores son los de [Wikidata](https://www.wikidata.org) cuando los tiene. Los géneros se calcularon con la
