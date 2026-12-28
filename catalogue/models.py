@@ -7,7 +7,11 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
 from django.utils import timezone
-from django_mongodb_backend.fields import ArrayField, EmbeddedModelArrayField, ObjectIdField
+from django_mongodb_backend.fields import (
+    ArrayField,
+    EmbeddedModelArrayField,
+    ObjectIdField,
+)
 from django_mongodb_backend.models import EmbeddedModel
 
 from .isbn import InvalidIsbn, to_isbn13

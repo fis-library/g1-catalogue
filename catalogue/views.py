@@ -2,7 +2,11 @@
 import re
 
 from django.db import connection
-from drf_spectacular.utils import OpenApiResponse, PolymorphicProxySerializer, extend_schema
+from drf_spectacular.utils import (
+    OpenApiResponse,
+    PolymorphicProxySerializer,
+    extend_schema,
+)
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -58,7 +62,7 @@ class ReadyView(APIView):
     def get(self, request):
         try:
             mongo_ping()
-        except Exception as exc:  # noqa: BLE001  Cualquier fallo de Mongo es 503.
+        except Exception as exc:  # Cualquier fallo de Mongo es 503.
             raise ApiError(503, "NOT_READY", "No hay conexión con la base de datos.",
                            {"mongo": type(exc).__name__}) from exc
         return Response({"status": "ok"})
