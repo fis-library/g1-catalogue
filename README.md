@@ -80,8 +80,9 @@ salvo `health`, `ready`, `docs` y `openapi.json`.
 | GET | `books?ids=a,b&view=summary` | Hasta 50 fichas condensadas |
 | GET | `books/{bookId}` | Ficha con sus 20 ediciones más recientes (`?view=summary` la condensa) |
 
-`q` busca palabras completas, sin distinguir tildes ni mayúsculas, en el título, en el de cualquier edición y en
-los autores. Tienen que estar todas: `anos de soledad` encuentra *Cien años de soledad*, pero `sole` no.
+`q` busca, sin distinguir tildes ni mayúsculas, en el título, en el de cualquier edición y en los autores. Tienen que
+estar todas las palabras y al menos una, completa: `anos de soledad` encuentra *Cien años de soledad*, pero `sole` no.
+Las demás pueden ser parte de otra palabra, así que `cien sole` también lo encuentra.
 
 Los libros salen de MongoDB: hasta que se cargan los [datos iniciales](#datos-iniciales), la lista está vacía.
 Cada base de datos genera sus propios `bookId`, así que cambian de un entorno a otro y no hay que fijarlos en el

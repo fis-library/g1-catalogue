@@ -95,9 +95,9 @@ class BookListView(APIView):
             "Dos modos que no se combinan (`400 INVALID_FILTER`):\n\n"
             "1. **Lectura por ids**: `?ids=a,b&view=summary`, hasta 50; devuelve los que existen, en el "
             "orden pedido. `total` es el número encontrado y se ignoran `limit` y `offset`.\n"
-            "2. **Búsqueda**: `q`, paginada con `limit` y `offset`. Busca palabras completas en el título, "
-            "en el de cualquier edición y en los autores, y tienen que estar todas. Con `q` ordena por "
-            "relevancia; sin `q`, por título."
+            "2. **Búsqueda**: `q`, paginada con `limit` y `offset`. Busca en el título, en el de cualquier "
+            "edición y en los autores. Tienen que estar todas las palabras y al menos una, completa; las demás "
+            "pueden ser parte de otra. Con `q` ordena por relevancia; sin `q`, por título."
         ),
         parameters=[s.BookListParams],
         responses={

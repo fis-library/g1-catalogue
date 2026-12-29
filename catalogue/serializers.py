@@ -105,7 +105,8 @@ class BookListParams(PaginationParams):
     view = serializers.ChoiceField(choices=["summary"], required=False,
                                    help_text="summary: ficha condensada (BookSummary) para otros micros")
     q = serializers.CharField(required=False, min_length=1, max_length=200,
-                              help_text="Palabras completas del título, en cualquier idioma, o del autor. Tienen que estar todas")
+                              help_text="Palabras del título, en cualquier idioma, o del autor. Tienen que estar todas, y al "
+                                        "menos una, completa")
 
 
 class BookDetailParams(serializers.Serializer):
