@@ -1,8 +1,12 @@
-"""Forma de las respuestas y de los parámetros, que también genera el OpenAPI.
+"""Convierten los modelos en las respuestas y validan los parámetros. De aquí sale también el OpenAPI.
 
 Los campos van en snake_case y se publican en camelCase.
 """
 from rest_framework import serializers
+
+OBJECT_ID = r"^[a-f0-9]{24}$"
+MAX_IDS = 50
+MAX_EDITIONS_IN_DETAIL = 20
 
 
 class ErrorSerializer(serializers.Serializer):
@@ -31,7 +35,7 @@ class HealthSerializer(serializers.Serializer):
 
 
 class AuthorSerializer(serializers.Serializer):
-    id = serializers.CharField()
+    id = serializers.CharField(source="author_id")
     name = serializers.CharField()
 
 
@@ -62,7 +66,7 @@ class BookCardSerializer(serializers.Serializer):
 class BookSummarySerializer(serializers.Serializer):
     id = serializers.CharField()
     title = serializers.CharField()
-    authors = serializers.ListField(child=serializers.CharField())
+    authors = serializers.ListField(child=serializers.CharField(), source="author_names")
     main_genre = serializers.CharField(allow_null=True)
     first_published_year = serializers.IntegerField(allow_null=True)
     cover_url = serializers.URLField(allow_null=True)
@@ -77,18 +81,21 @@ class BookDetailSerializer(serializers.Serializer):
     cover_url = serializers.URLField(allow_null=True)
     first_published_year = serializers.IntegerField(allow_null=True)
     main_edition = serializers.CharField(help_text="ISBN-13 de la edición principal")
-    isbns = serializers.ListField(child=serializers.CharField())
-    edition = EditionSerializer(help_text="Edición que se está viendo (en C1, siempre la principal)")
-    editions = EditionSerializer(many=True, help_text="De la más reciente a la más antigua")
-    edition_count = serializers.IntegerField()
+    isbns = serializers.ListField(child=serializers.CharField(), help_text="Los de todas sus ediciones")
+    edition = EditionSerializer(source="main_edition_data",
+                                help_text="Edición que se está viendo (de momento, siempre la principal)")
+    editions = EditionSerializer(many=True, source="editions_newest_first",
+                                 help_text=f"Las {MAX_EDITIONS_IN_DETAIL} más recientes, de la más nueva a la más antigua")
+    edition_count = serializers.IntegerField(help_text="Cuántas tiene en total")
+
+    def to_representation(self, book):
+        data = super().to_representation(book)
+        data["editions"] = data["editions"][:MAX_EDITIONS_IN_DETAIL]
+        return data
 
 
 BookCardPage = paginated(BookCardSerializer, "BookCardPage")
 BookSummaryPage = paginated(BookSummarySerializer, "BookSummaryPage")
-
-
-OBJECT_ID = r"^[a-f0-9]{24}$"
-MAX_IDS = 50
 
 
 class BookListParams(PaginationParams):
@@ -100,7 +107,7 @@ class BookListParams(PaginationParams):
     view = serializers.ChoiceField(choices=["summary"], required=False,
                                    help_text="summary: ficha condensada (BookSummary) para otros micros")
     q = serializers.CharField(required=False, min_length=1, max_length=200,
-                              help_text="Texto libre (en el stub C1, solo sobre el título)")
+                              help_text="Palabras completas del título, en cualquier idioma, o del autor. Tienen que estar todas")
 
 
 class BookDetailParams(serializers.Serializer):

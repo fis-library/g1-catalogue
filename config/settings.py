@@ -106,7 +106,7 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "bUkS · Catálogo",
-    "DESCRIPTION": "Micro de Catálogo (G1). Esqueleto C1: los endpoints de libros son stubs con datos fijos.",
+    "DESCRIPTION": "Micro de Catálogo (G1). Catálogo global de libros y sus ediciones.",
     "VERSION": "0.1.0",
     "OAS_VERSION": "3.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
