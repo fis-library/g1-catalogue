@@ -1,7 +1,4 @@
-"""Convierten los modelos en las respuestas y validan los parámetros. De aquí sale también el OpenAPI.
-
-Los campos van en snake_case y se publican en camelCase.
-"""
+"""Los campos van en snake_case y se publican en camelCase."""
 from rest_framework import serializers
 
 OBJECT_ID = r"^[a-f0-9]{24}$"

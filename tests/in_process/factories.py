@@ -18,11 +18,10 @@ def make_book(*editions, **fields):
                    "edition_count": len(editions), **fields})
 
 
-def save_book(*editions, authors=(), **fields):
-    """Libro guardado con services.py. La primera edición es la principal; `authors` son nombres."""
-    authors = [Author.objects.create(name=name) for name in authors]
-    book_id = create_book(edition=editions[0], authors=authors, **fields).book_id
-    for edition in editions[1:]:
+def save_book(main_edition, *other_editions, author_names=(), **fields):
+    authors = [Author.objects.create(name=name) for name in author_names]
+    book_id = create_book(edition=main_edition, authors=authors, **fields).book_id
+    for edition in other_editions:
         add_edition(book_id, edition)
     return Book.objects.get(pk=book_id)
 

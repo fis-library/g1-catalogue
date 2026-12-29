@@ -1,4 +1,3 @@
-"""Endpoints del micro. Las consultas están en selectors.py."""
 import re
 
 from django.db import connection
@@ -115,7 +114,7 @@ class BookListView(APIView):
         if "ids" in p:
             if "q" in p:
                 raise ApiError(400, "INVALID_FILTER", "`ids` no se combina con `q`.", {"filters": ["q"]})
-            books = selectors.get_books(parse_ids(p["ids"]))
+            books = selectors.get_existing_books_in_order(parse_ids(p["ids"]))
             return Response({"items": serializer(books, many=True).data, "total": len(books),
                              "limit": s.MAX_IDS, "offset": 0})
 
