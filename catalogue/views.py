@@ -1,8 +1,8 @@
-"""health y ready son definitivas; books y books/{bookId} son stubs con datos fijos (fixtures.py)."""
 import re
 
 from django.db import connection
 from drf_spectacular.utils import (
+    OpenApiParameter,
     OpenApiResponse,
     PolymorphicProxySerializer,
     extend_schema,
@@ -11,7 +11,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from . import fixtures
+from . import selectors
 from . import serializers as s
 from .errors import ApiError
 
@@ -71,15 +71,19 @@ class ReadyView(APIView):
 # --- Libros -------------------------------------------------------------------
 
 
+def check_ids(name, ids):
+    bad = [i for i in ids if not re.fullmatch(s.OBJECT_ID, i)]
+    if bad:
+        raise ApiError(400, "INVALID_PARAMETER", "Hay ids mal formados.", {name: bad})
+
+
 def parse_ids(raw):
     ids = [i.strip() for i in raw.split(",") if i.strip()]
     if not ids:
         raise ApiError(400, "INVALID_PARAMETER", "Hace falta al menos un id.", {"ids": raw})
     if len(ids) > s.MAX_IDS:
         raise ApiError(400, "TOO_MANY_IDS", f"Como mucho {s.MAX_IDS} ids.", {"count": len(ids)})
-    bad = [i for i in ids if not re.fullmatch(s.OBJECT_ID, i)]
-    if bad:
-        raise ApiError(400, "INVALID_PARAMETER", "Hay ids mal formados.", {"ids": bad})
+    check_ids("ids", ids)
     return ids
 
 
@@ -91,8 +95,9 @@ class BookListView(APIView):
             "Dos modos que no se combinan (`400 INVALID_FILTER`):\n\n"
             "1. **Lectura por ids**: `?ids=a,b&view=summary`, hasta 50; devuelve los que existen, en el "
             "orden pedido. `total` es el número encontrado y se ignoran `limit` y `offset`.\n"
-            "2. **Búsqueda**: `q`, paginada con `limit` y `offset`.\n\n"
-            "Stub C1: datos fijos y `q` solo busca en el título. Filtros y orden llegan con C5."
+            "2. **Búsqueda**: `q`, paginada con `limit` y `offset`. Busca en el título, en el de cualquier "
+            "edición y en los autores. Tienen que estar todas las palabras y al menos una, completa; las demás "
+            "pueden ser parte de otra. Con `q` ordena por relevancia; sin `q`, por título."
         ),
         parameters=[s.BookListParams],
         responses={
@@ -104,27 +109,30 @@ class BookListView(APIView):
     )
     def get(self, request):
         p = validated(s.BookListParams, request)
-        to_dict = fixtures.book_summary if p.get("view") == "summary" else fixtures.book_card
+        serializer = s.BookSummarySerializer if p.get("view") == "summary" else s.BookCardSerializer
 
         if "ids" in p:
             if "q" in p:
                 raise ApiError(400, "INVALID_FILTER", "`ids` no se combina con `q`.", {"filters": ["q"]})
-            books = fixtures.get_books(parse_ids(p["ids"]))
-            return Response({"items": [to_dict(b) for b in books], "total": len(books),
+            books = selectors.get_existing_books_in_order(parse_ids(p["ids"]))
+            return Response({"items": serializer(books, many=True).data, "total": len(books),
                              "limit": s.MAX_IDS, "offset": 0})
 
-        books = fixtures.search(p.get("q"))
         limit, offset = p["limit"], p["offset"]
-        return Response({"items": [to_dict(b) for b in books[offset:offset + limit]],
-                         "total": len(books), "limit": limit, "offset": offset})
+        books, total = selectors.search_books(p.get("q"), limit=limit, offset=offset)
+        return Response({"items": serializer(books, many=True).data,
+                         "total": total, "limit": limit, "offset": offset})
 
 
 class BookDetailView(APIView):
     @extend_schema(
         operation_id="getBook", tags=[TAG_BOOKS],
         summary="Ficha de un libro con sus ediciones (o condensada con view=summary)",
-        description="Stub C1: datos fijos y siempre la edición principal. `?edition=` llega con C6.",
-        parameters=[s.BookDetailParams],
+        description=f"`edition` es la edición principal y `editions`, las {s.MAX_EDITIONS_IN_DETAIL} más recientes.",
+        parameters=[
+            OpenApiParameter("bookId", {"type": "string", "pattern": s.OBJECT_ID}, OpenApiParameter.PATH),
+            s.BookDetailParams,
+        ],
         responses={
             200: PolymorphicProxySerializer(component_name="BookResult",
                                             serializers=[s.BookDetailSerializer, s.BookSummarySerializer],
@@ -134,9 +142,10 @@ class BookDetailView(APIView):
     )
     def get(self, request, bookId):
         p = validated(s.BookDetailParams, request)
-        book = fixtures.get_book(bookId)
+        check_ids("bookId", [bookId])
+        book = selectors.get_book(bookId)
         if book is None:
             raise ApiError(404, "BOOK_NOT_FOUND", "No existe ningún libro con ese id.", {"bookId": bookId})
         if p.get("view") == "summary":
-            return Response(fixtures.book_summary(book))
-        return Response(fixtures.book_detail(book))
+            return Response(s.BookSummarySerializer(book).data)
+        return Response(s.BookDetailSerializer(book).data)
