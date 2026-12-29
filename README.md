@@ -76,11 +76,16 @@ salvo `health`, `ready`, `docs` y `openapi.json`.
 | GET | `health` | Liveness, sin tocar la base de datos |
 | GET | `ready` | 200 si conecta con MongoDB; si no, 503 |
 | GET | `docs`, `openapi.json` | Swagger UI y esquema OpenAPI |
-| GET | `books?q=` | Búsqueda paginada (stub: solo busca en el título) |
+| GET | `books?q=` | Búsqueda paginada; sin `q`, todos los libros por título |
 | GET | `books?ids=a,b&view=summary` | Hasta 50 fichas condensadas |
-| GET | `books/{bookId}` | Ficha con sus ediciones (`?view=summary` la condensa) |
+| GET | `books/{bookId}` | Ficha con sus 20 ediciones más recientes (`?view=summary` la condensa) |
 
-Los endpoints de libros son stubs con datos fijos ([`catalogue/fixtures.py`](catalogue/fixtures.py)).
+`q` busca palabras completas, sin distinguir tildes ni mayúsculas, en el título, en el de cualquier edición y en
+los autores. Tienen que estar todas: `anos de soledad` encuentra *Cien años de soledad*, pero `sole` no.
+
+Los libros salen de MongoDB: hasta que se cargan los [datos iniciales](#datos-iniciales), la lista está vacía.
+Cada base de datos genera sus propios `bookId`, así que cambian de un entorno a otro y no hay que fijarlos en el
+código.
 
 ## Modelo
 
@@ -156,13 +161,13 @@ config/              settings y urls
 catalogue/
   models.py          libro, ediciones, autores y géneros
   services.py        altas de libros y ediciones
+  selectors.py       lecturas de libros; las vistas no consultan la base de datos
   isbn.py            validación y conversión de ISBN
   migrations/        colecciones, índices y reglas
   seed/              datos iniciales
   management/        comando seed_catalogue
   views.py           endpoints
   serializers.py     forma de respuestas y parámetros (y del OpenAPI)
-  fixtures.py        datos fijos de los stubs
   authentication.py  Bearer dummy-<userId>
   errors.py          formato de error {code, message, details?}
 docs/adrs/           decisiones de arquitectura
