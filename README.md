@@ -6,28 +6,65 @@ Django 5.2 + DRF + `django-mongodb-backend` + drf-spectacular, con Python 3.12.
 
 ## Arrancar en local
 
-Hace falta una MongoDB a la que apunte `MONGODB_URI`, porque `runserver` comprueba las
-migraciones al arrancar. Por ejemplo:
+### Con Docker
+
+Levanta el micro y su MongoDB:
 
 ```bash
-docker run -d -p 27017:27017 mongo:7
+cp .env.example .env               # y cambia los CAMBIAME de Django y de MongoDB
+docker compose up --build
 ```
+
+El usuario y la contraseña de `MONGODB_URI` son los mismos que en `MONGO_INITDB_*`. Mejor solo con letras
+y números. Los `CAMBIAME` de "Servicios" todavía no se usan.
+
+En menos de un minuto, `docker compose ps` muestra `app` como `healthy`. El micro queda en el puerto 8001 y
+MongoDB en el 27018; se cambian con `APP_PORT` y `MONGO_PORT`. Auth usa 8000 y 27017 y Catálogo 8001 y 27018,
+para poder tener los dos levantados a la vez.
+
+`docker compose down` lo para; con `-v` borra también los datos.
+
+### Con `runserver`
+
+Para programar sin reconstruir la imagen. Con el `.env` ya creado, levanta solo MongoDB:
+
+```bash
+docker compose up -d db
+```
+
+En el `.env`, cambia `db:27017` por `localhost:27018` en `MONGODB_URI`: el nombre `db` solo existe dentro de
+Docker. Para volver a levantar el micro con Docker, deshaz ese cambio.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-cp .env.example .env
-python manage.py runserver 8000
+python manage.py migrate
+python manage.py runserver 8001
 ```
 
-Swagger en <http://localhost:8000/api/v1/catalogue/docs>. Para las rutas protegidas, pulsa
+Swagger en <http://localhost:8001/api/v1/catalogue/docs>. Para las rutas protegidas, pulsa
 **Authorize** y escribe `dummy-<userId>`, por ejemplo `dummy-u-123`.
+
+### Con el gateway
+
+Lo normal es usar el compose global de [`app`](https://github.com/fis-library/app). Para conectar solo este
+micro, con el [gateway](https://github.com/fis-library/gateway) ya arrancado:
+
+```bash
+docker network connect --alias catalogue buks buks-catalogue-app-1
+curl http://localhost:8080/api/v1/catalogue/health
+```
+
+Hay que repetirlo cada vez que se vuelva a crear el contenedor. CORS lo configura el gateway, no el micro.
 
 ## Variables de entorno
 
-Están todas en [`.env.example`](.env.example), con sus valores por defecto. Con `ENV=prod`,
-`DJANGO_SECRET_KEY` y `MONGODB_URI` son obligatorias.
+Están todas en [`.env.example`](.env.example). Con `ENV=prod`, `DJANGO_SECRET_KEY` y `MONGODB_URI` son
+obligatorias.
+
+La base de datos es la de `MONGODB_DB_NAME`. Si falta, la que lleve `MONGODB_URI` en la ruta y, si no,
+`buks_catalogue`.
 
 ## Endpoints
 
@@ -45,6 +82,54 @@ salvo `health`, `ready`, `docs` y `openapi.json`.
 
 Los endpoints de libros son stubs con datos fijos ([`catalogue/fixtures.py`](catalogue/fixtures.py)).
 
+## Modelo
+
+Tres colecciones, en [`catalogue/models.py`](catalogue/models.py):
+
+| Colección | Qué guarda |
+|---|---|
+| `books` | El libro, con sus ediciones y sus autores (id y nombre) dentro |
+| `authors` | Autores |
+| `genres` | Géneros; el id es un slug, como `realismo-magico` |
+
+Por qué las ediciones van dentro del libro: [ADR-001](docs/adrs/ADR-001-ediciones-embebidas-en-el-libro.md).
+
+- **Las altas se hacen siempre con [`catalogue/services.py`](catalogue/services.py)** (`create_book` y
+  `add_edition`). Normalizan el ISBN, validan y no pisan otras altas. No uses `Book.save()` para añadir
+  ediciones.
+- **El título del libro es el de su edición principal**, igual que la portada. Quien da de alta el libro elige
+  esa edición: en español si la hay; si no, en inglés; si no, cualquiera. La búsqueda encuentra el libro por el
+  título de cualquiera de sus ediciones.
+- **`migrate` crea los índices y las reglas** (ISBN único e índice de texto). El usuario de MongoDB necesita
+  los roles `readWrite` y `dbAdmin` sobre la base del micro; con solo `readWrite`, `migrate` falla.
+
+## Datos iniciales
+
+```bash
+python manage.py migrate
+python manage.py seed_catalogue                 # con Docker: docker compose exec app python manage.py ...
+python manage.py seed_catalogue --file otro.json
+```
+
+Carga géneros, autores y libros de [`catalogue/seed/books.json`](catalogue/seed/books.json). No se ejecuta solo
+al arrancar, no llama a ninguna API y no borra nada: si se repite, solo añade lo que falta.
+
+- **Si el JSON está mal formado** o usa un género o un autor que no existe, no escribe nada.
+- **Si un libro no es válido,** avisa, carga los demás y termina con error.
+- **Si un ISBN ya está en otro libro,** avisa y lo omite.
+
+En cada libro, la primera edición es la principal: de ella salen el título y la portada. El año del libro
+(`first_published_year`) es el de la obra original y cada edición tiene el suyo en `published_date`.
+
+Son 300 libros con 743 ediciones. 28 libros tienen varias, para probar la ficha y la búsqueda con otros idiomas.
+
+Los datos se descargaron en diciembre de 2026 de [Open Library](https://openlibrary.org). Los años y los nombres
+de los autores son los de [Wikidata](https://www.wikidata.org) cuando los tiene. Los géneros se calcularon con la
+clasificación Dewey y los temas de cada libro, así que alguno puede no encajar. A mano se corrigieron unos 100
+títulos y 33 años; estos últimos, sin contrastar con otra fuente. Las obras antiguas llevan el año de su primera
+edición impresa. Las sinopsis son las de Open Library, en el idioma en que estén, y algunas pueden tener derechos
+de autor.
+
 ## Eventos
 
 Ninguno todavía.
@@ -52,21 +137,35 @@ Ninguno todavía.
 ## Tests
 
 ```bash
-pytest
+pytest                  # todos; sin MongoDB se saltan los que lo necesitan
+pytest -m "not mongo and not e2e"   # solo los que no lo necesitan
 ```
 
-No necesitan MongoDB.
+Los que llevan la marca `mongo` usan la base `test_<nombre>`, que se crea y se borra sola. Con `ENV=ci`
+fallan si no hay MongoDB, en vez de saltarse.
+
+Antes de subir cambios, pasa también el lint: `ruff check .` (con `--fix` arregla lo que puede).
+
+La CI ([`ci.yml`](.github/workflows/ci.yml)) pasa el lint, la validación del OpenAPI y los tests in-process en cada PR
+y en cada push a `develop` o `main`. En esos push, si todo está en verde, publica la imagen en GHCR.
 
 ## Estructura
 
 ```
 config/              settings y urls
 catalogue/
+  models.py          libro, ediciones, autores y géneros
+  services.py        altas de libros y ediciones
+  isbn.py            validación y conversión de ISBN
+  migrations/        colecciones, índices y reglas
+  seed/              datos iniciales
+  management/        comando seed_catalogue
   views.py           endpoints
   serializers.py     forma de respuestas y parámetros (y del OpenAPI)
   fixtures.py        datos fijos de los stubs
   authentication.py  Bearer dummy-<userId>
   errors.py          formato de error {code, message, details?}
+docs/adrs/           decisiones de arquitectura
 tests/
   in_process/        con el cliente de Django
   out_of_process/    contra el micro levantado (marca e2e; aún vacío)

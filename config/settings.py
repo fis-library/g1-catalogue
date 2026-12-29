@@ -67,11 +67,16 @@ if not MONGODB_URI:
         raise ImproperlyConfigured("MONGODB_URI es obligatoria con ENV=prod")
     MONGODB_URI = "mongodb://localhost:27017/buks_catalogue"
 
+# Las URI de Docker y de Atlas no llevan la base en la ruta; por eso va en su propia variable.
+MONGODB_DB_NAME = (
+    os.environ.get("MONGODB_DB_NAME") or parse_uri(MONGODB_URI)["database"] or "buks_catalogue"
+)
+
 DATABASES = {
     "default": {
         "ENGINE": "django_mongodb_backend",
         "HOST": MONGODB_URI,
-        "NAME": parse_uri(MONGODB_URI)["database"] or "buks_catalogue",
+        "NAME": MONGODB_DB_NAME,
         "OPTIONS": {
             "serverSelectionTimeoutMS": int(os.environ.get("CATALOGUE_MONGODB_TIMEOUT_MS", "3000")),
         },

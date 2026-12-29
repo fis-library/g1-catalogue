@@ -9,5 +9,6 @@ DJANGO_SETTINGS_MODULE = "config.settings"
 testpaths = ["tests"]
 addopts = "-ra -m 'not e2e'"
 markers = [
+    "mongo: tests in-process que necesitan MongoDB (se saltan si no hay, salvo con ENV=ci)",
     "e2e: tests out-of-process que necesitan el micro levantado y MongoDB",
 ]

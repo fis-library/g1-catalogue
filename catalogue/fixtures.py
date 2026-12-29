@@ -9,17 +9,17 @@ ZAFON = {"id": "6750a1b2c3d4e5f6a0000002", "name": "Carlos Ruiz Zafón"}
 ORWELL = {"id": "6750a1b2c3d4e5f6a0000004", "name": "George Orwell"}
 
 
-def _edition(isbn13, isbn10, publisher, published_date, pages, language, added_at,
-             edition_name=None, chapters=None):
+def _edition(isbn13, isbn10, title, publisher, published_date, pages, language, added_at,
+             edition_name=None):
     return {
         "isbn13": isbn13,
         "isbn10": isbn10,
+        "title": title,
         "publisher": publisher,
         "edition_name": edition_name,
         "published_date": published_date,
         "language": language,
         "pages": pages,
-        "chapters": chapters,
         "cover_url": f"https://covers.openlibrary.org/b/isbn/{isbn13}-L.jpg",
         "source": "seed",
         "added_at": added_at,
@@ -35,11 +35,13 @@ BOOKS = [
         "synopsis": "La historia de la familia Buendía a lo largo de siete generaciones en el pueblo de Macondo.",
         "main_edition": "9788437604947",
         "editions": [
-            _edition(isbn13="9788437604947", isbn10="843760494X", publisher="Cátedra",
-                     edition_name="Letras Hispánicas", published_date="2007", pages=496, chapters=20,
+            _edition(isbn13="9788437604947", isbn10="843760494X", title="Cien años de soledad",
+                     publisher="Cátedra",
+                     edition_name="Letras Hispánicas", published_date="2007", pages=496,
                      language="es", added_at="2026-11-12T10:00:00Z"),
-            _edition(isbn13="9780060883287", isbn10="0060883286", publisher="Harper Perennial",
-                     edition_name="Modern Classics", published_date="1967", pages=417, chapters=20,
+            _edition(isbn13="9780060883287", isbn10="0060883286", title="One Hundred Years of Solitude",
+                     publisher="Harper Perennial",
+                     edition_name="Modern Classics", published_date="1967", pages=417,
                      language="en", added_at="2026-11-14T09:00:00Z"),
         ],
     },
@@ -51,7 +53,8 @@ BOOKS = [
         "synopsis": None,  # Estado «faltan datos» de la ficha.
         "main_edition": "9788408131724",
         "editions": [
-            _edition(isbn13="9788408131724", isbn10="8408131729", publisher="Planeta",
+            _edition(isbn13="9788408131724", isbn10="8408131729", title="La sombra del viento",
+                     publisher="Planeta",
                      published_date="2001", pages=576, language="es", added_at="2026-11-15T10:00:00Z"),
         ],
     },
@@ -63,8 +66,9 @@ BOOKS = [
         "synopsis": "Winston Smith trabaja para el Partido en un estado vigilado por el Gran Hermano.",
         "main_edition": "9780451524935",
         "editions": [
-            _edition(isbn13="9780451524935", isbn10="0451524934", publisher="Signet Classics",
-                     published_date="1949", pages=328, chapters=24, language="en",
+            _edition(isbn13="9780451524935", isbn10="0451524934", title="1984",
+                     publisher="Signet Classics",
+                     published_date="1949", pages=328, language="en",
                      added_at="2026-11-17T10:00:00Z"),
         ],
     },
