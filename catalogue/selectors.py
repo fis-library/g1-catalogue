@@ -4,11 +4,13 @@ import unicodedata
 
 from bson import ObjectId
 from django.db import connection
+from pymongo.collation import Collation
 
 from .models import Book
 
 FIELDS_NOT_IN_LISTS = ("editions", "synopsis")
 BY_TITLE = {"title": 1, "_id": 1}
+SPANISH_ORDER = Collation(locale="es")
 BY_RELEVANCE = {"score": {"$meta": "textScore"}, "_id": 1}
 
 
@@ -25,11 +27,18 @@ def get_books(ids):
 def search_books(q=None, *, limit, offset):
     """Devuelve (libros de la página, total)."""
     if q is None:
-        return _page({}, BY_TITLE, limit, offset)
+        return _all_by_title(limit, offset)
     words = _split_words(q)
     if not words:
         return [], 0
     return _page(_contains_all(words), BY_RELEVANCE, limit, offset)
+
+
+def _all_by_title(limit, offset):
+    """En orden alfabético español. Primero los ids, porque `raw_aggregate` no admite collation."""
+    books = connection.get_collection(Book._meta.db_table)
+    page = books.find({}, {"_id": 1}).collation(SPANISH_ORDER).sort(BY_TITLE).skip(offset).limit(limit)
+    return get_books([book["_id"] for book in page]), books.count_documents({})
 
 
 def _split_words(text):
