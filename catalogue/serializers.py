@@ -6,6 +6,7 @@ from rest_framework import serializers
 
 OBJECT_ID = r"^[a-f0-9]{24}$"
 MAX_IDS = 50
+MAX_OFFSET = 10_000
 MAX_EDITIONS_IN_DETAIL = 20
 
 
@@ -17,7 +18,7 @@ class ErrorSerializer(serializers.Serializer):
 
 class PaginationParams(serializers.Serializer):
     limit = serializers.IntegerField(required=False, default=20, min_value=1, max_value=100)
-    offset = serializers.IntegerField(required=False, default=0, min_value=0)
+    offset = serializers.IntegerField(required=False, default=0, min_value=0, max_value=MAX_OFFSET)
 
 
 def paginated(child_class, name):
