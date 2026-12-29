@@ -6,6 +6,7 @@ from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
 from catalogue.models import Author
+from catalogue.serializers import MAX_OFFSET
 
 from .factories import CATEDRA, HARPER, SOMBRA, isbns, make_edition, save_book
 
@@ -60,6 +61,18 @@ def test_tarjeta(client, api, cien_anos):
 
 @pytest.mark.mongo
 @pytest.mark.django_db
+def test_sin_q_el_orden_es_el_alfabetico_espanol(client, api):
+    titles = ["Zorro", "Ñandú", "abeja", "Águila roja", "Nube", "¿Qué pasaría si...?", "Oso", "Barco"]
+    for isbn, title in zip(isbns(len(titles)), titles, strict=True):
+        save_book(make_edition(isbn, title=title))
+    items = client.get(f"{api}/books").json()["items"]
+    assert [item["title"] for item in items] == [
+        "¿Qué pasaría si...?", "abeja", "Águila roja", "Barco", "Nube", "Ñandú", "Oso", "Zorro",
+    ]
+
+
+@pytest.mark.mongo
+@pytest.mark.django_db
 def test_las_paginas_van_por_titulo_y_no_repiten_libros(client, api):
     titles = ["Drácula", "Autobiografía", "Hamlet", "Autobiografía", "Autobiografía"]
     books = [save_book(make_edition(isbn, title=title)) for isbn, title in zip(isbns(5), titles, strict=True)]
@@ -78,7 +91,7 @@ def test_las_consultas_no_crecen_con_los_libros(client, api, params):
         save_book(make_edition(isbn, title=f"Libro {i}"))
     with CaptureQueriesContext(connection) as queries:
         assert len(ids_of(client.get(f"{api}/books", params))) == 5
-    assert len(queries) <= 2  # La página y el total.
+    assert len(queries) <= 3  # Los ids de la página, sus libros y el total.
 
 
 def test_busqueda_con_parametros_no_validos(client, api):
@@ -87,6 +100,22 @@ def test_busqueda_con_parametros_no_validos(client, api):
     body = res.json()
     assert body["code"] == "INVALID_PARAMETER"
     assert {"limit", "offset"} <= set(body["details"])
+
+
+def test_offset_demasiado_grande_400(client, api):
+    res = client.get(f"{api}/books", {"offset": MAX_OFFSET + 1})
+    assert res.status_code == 400
+    assert "offset" in res.json()["details"]
+
+
+@pytest.mark.mongo
+@pytest.mark.django_db
+@pytest.mark.parametrize("params", [{}, {"q": "soledad"}])
+def test_offset_maximo_da_una_pagina_vacia(client, api, cien_anos, params):
+    res = client.get(f"{api}/books", {"offset": MAX_OFFSET, "limit": 100, **params})
+    assert res.status_code == 200
+    assert res.json()["items"] == []
+    assert res.json()["total"] == 1
 
 
 # --- Búsqueda por texto ---------------------------------------------------------
