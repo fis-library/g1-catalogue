@@ -1,9 +1,7 @@
 import pytest
 
-CIEN_ANOS = "6750b1b2c3d4e5f6b0000001"
 
-
-@pytest.mark.parametrize("path", ["/books", f"/books/{CIEN_ANOS}"])
+@pytest.mark.parametrize("path", ["/books", "/books/" + "0" * 24])
 def test_rutas_de_negocio_piden_token(anon, api, path):
     res = anon.get(f"{api}{path}")
     assert res.status_code == 401
@@ -11,6 +9,8 @@ def test_rutas_de_negocio_piden_token(anon, api, path):
     assert res["WWW-Authenticate"] == "Bearer"
 
 
+@pytest.mark.mongo
+@pytest.mark.django_db
 def test_token_dummy_aceptado(client, api):
     assert client.get(f"{api}/books").status_code == 200
 
