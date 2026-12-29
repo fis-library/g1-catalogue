@@ -160,6 +160,28 @@ def test_q_ordena_por_relevancia_y_pagina(client, api):
 
 @pytest.mark.mongo
 @pytest.mark.django_db
+@pytest.mark.parametrize("title, q", [
+    pytest.param("Col·lecció privada", "Col·lecció", id="ele_geminada"),
+    pytest.param("Col·lecció privada", "col·leccio", id="ele_geminada_sin_tilde"),
+    pytest.param("Mil 100€ diarios", "100€", id="euro"),
+    pytest.param("हिन्दी साहित्य", "हिन्दी", id="hindi"),
+    pytest.param("می\u200cخواهم زنده بمانم", "می\u200cخواهم", id="persa_con_separador_de_ancho_cero"),
+    pytest.param("Cien años de soledad", "cien · soledad", id="simbolo_suelto_se_ignora"),
+    pytest.param("Cien años de soledad", "cien_soledad", id="guion_bajo_separa"),
+])
+def test_q_separa_las_palabras_como_mongodb(client, api, sombra, title, q):
+    book = save_book(make_edition(CATEDRA, title=title))
+    assert ids_of(client.get(f"{api}/books", {"q": q})) == [str(book.pk)]
+
+
+@pytest.mark.mongo
+@pytest.mark.django_db
+def test_q_basta_con_una_palabra_completa(client, api, cien_anos, sombra):
+    assert ids_of(client.get(f"{api}/books", {"q": "cien sole"})) == [str(cien_anos.pk)]
+
+
+@pytest.mark.mongo
+@pytest.mark.django_db
 def test_ids_devuelve_solo_los_que_existen_en_el_orden_pedido(client, api, cien_anos, sombra):
     ids = f"{sombra.pk},{MISSING},{cien_anos.pk}"
     res = client.get(f"{api}/books", {"ids": ids, "view": "summary", "limit": 1})
