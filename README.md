@@ -162,6 +162,9 @@ Antes de subir cambios, pasa también el lint: `ruff check .` (con `--fix` arreg
 La CI ([`ci.yml`](.github/workflows/ci.yml)) pasa el lint, la validación del OpenAPI y todos los tests en cada PR y en
 cada push a `develop` o `main`. En esos push, si todo está en verde, publica la imagen en GHCR.
 
+El job `Contrato` compara el OpenAPI del código con el acordado en `fis-library/docs`
+([`compare_openapi.py`](scripts/compare_openapi.py)). De momento solo informa.
+
 ## Estructura
 
 ```
