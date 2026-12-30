@@ -17,3 +17,7 @@ jobs:
       push-image: ${{ github.event_name == 'push' }}
       lint-command: ruff check . && python manage.py spectacular --validate --fail-on-warn --file /dev/null
       in-process-command: python -m pytest tests/in_process
+      # Con el script de la imagen, que también ejecuta migrate.
+      server-command: sh docker-entrypoint.sh
+      health-url: http://localhost:8000/api/v1/catalogue/health
+      out-of-process-command: python -m pytest tests/out_of_process -m e2e
