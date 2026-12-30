@@ -22,11 +22,10 @@ jobs:
       health-url: http://localhost:8000/api/v1/catalogue/health
       out-of-process-command: python -m pytest tests/out_of_process -m e2e
 
-  # Compara el OpenAPI del código con el contrato de fis-library/docs. De momento solo informa: no bloquea.
+  # Compara el OpenAPI del código con el contrato de fis-library/docs.
   contract:
     name: Contrato
     runs-on: ubuntu-latest
-    continue-on-error: true
     permissions:
       contents: read
     steps:
@@ -44,4 +43,7 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python manage.py spectacular --file generado.yaml
-      - run: python scripts/compare_openapi.py contrato/openapi/catalogue.yaml generado.yaml
+      - name: Comparar con el contrato
+        # De momento solo informa: las diferencias no ponen el job en rojo.
+        continue-on-error: true
+        run: python scripts/compare_openapi.py contrato/openapi/catalogue.yaml generado.yaml
