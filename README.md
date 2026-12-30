@@ -150,10 +150,20 @@ pytest -m "not mongo and not e2e"   # solo los que no lo necesitan
 Los que llevan la marca `mongo` usan la base `test_<nombre>`, que se crea y se borra sola. Con `ENV=ci`
 fallan si no hay MongoDB, en vez de saltarse.
 
+Los de `tests/out_of_process` llaman por HTTP al micro ya levantado y solo se ejecutan si se piden. `BASE_URL` cambia la
+dirección (por defecto, `http://localhost:8000`; con Docker es `http://localhost:8001`):
+
+```bash
+pytest tests/out_of_process -m e2e
+```
+
 Antes de subir cambios, pasa también el lint: `ruff check .` (con `--fix` arregla lo que puede).
 
-La CI ([`ci.yml`](.github/workflows/ci.yml)) pasa el lint, la validación del OpenAPI y los tests in-process en cada PR
-y en cada push a `develop` o `main`. En esos push, si todo está en verde, publica la imagen en GHCR.
+La CI ([`ci.yml`](.github/workflows/ci.yml)) pasa el lint, la validación del OpenAPI y todos los tests en cada PR y en
+cada push a `develop` o `main`. En esos push, si todo está en verde, publica la imagen en GHCR.
+
+El job `Contrato` compara el OpenAPI del código con el acordado en `fis-library/docs`
+([`compare_openapi.py`](scripts/compare_openapi.py)). De momento solo informa.
 
 ## Estructura
 
@@ -174,5 +184,5 @@ catalogue/
 docs/adrs/           decisiones de arquitectura
 tests/
   in_process/        con el cliente de Django
-  out_of_process/    contra el micro levantado (marca e2e; aún vacío)
+  out_of_process/    contra el micro levantado (marca e2e)
 ```
