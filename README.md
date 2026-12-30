@@ -76,11 +76,17 @@ salvo `health`, `ready`, `docs` y `openapi.json`.
 | GET | `health` | Liveness, sin tocar la base de datos |
 | GET | `ready` | 200 si conecta con MongoDB; si no, 503 |
 | GET | `docs`, `openapi.json` | Swagger UI y esquema OpenAPI |
-| GET | `books?q=` | Búsqueda paginada (stub: solo busca en el título) |
+| GET | `books?q=` | Búsqueda paginada; sin `q`, todos los libros por título |
 | GET | `books?ids=a,b&view=summary` | Hasta 50 fichas condensadas |
-| GET | `books/{bookId}` | Ficha con sus ediciones (`?view=summary` la condensa) |
+| GET | `books/{bookId}` | Ficha con sus 20 ediciones más recientes (`?view=summary` la condensa) |
 
-Los endpoints de libros son stubs con datos fijos ([`catalogue/fixtures.py`](catalogue/fixtures.py)).
+`q` busca, sin distinguir tildes ni mayúsculas, en el título, en el de cualquier edición y en los autores. Tienen que
+estar todas las palabras y al menos una, completa: `anos de soledad` encuentra *Cien años de soledad*, pero `sole` no.
+Las demás pueden ser parte de otra palabra, así que `cien sole` también lo encuentra.
+
+Los libros salen de MongoDB: hasta que se cargan los [datos iniciales](#datos-iniciales), la lista está vacía.
+Cada base de datos genera sus propios `bookId`, así que cambian de un entorno a otro y no hay que fijarlos en el
+código.
 
 ## Modelo
 
@@ -144,10 +150,20 @@ pytest -m "not mongo and not e2e"   # solo los que no lo necesitan
 Los que llevan la marca `mongo` usan la base `test_<nombre>`, que se crea y se borra sola. Con `ENV=ci`
 fallan si no hay MongoDB, en vez de saltarse.
 
+Los de `tests/out_of_process` llaman por HTTP al micro ya levantado y solo se ejecutan si se piden. `BASE_URL` cambia la
+dirección (por defecto, `http://localhost:8000`; con Docker es `http://localhost:8001`):
+
+```bash
+pytest tests/out_of_process -m e2e
+```
+
 Antes de subir cambios, pasa también el lint: `ruff check .` (con `--fix` arregla lo que puede).
 
-La CI ([`ci.yml`](.github/workflows/ci.yml)) pasa el lint, la validación del OpenAPI y los tests in-process en cada PR
-y en cada push a `develop` o `main`. En esos push, si todo está en verde, publica la imagen en GHCR.
+La CI ([`ci.yml`](.github/workflows/ci.yml)) pasa el lint, la validación del OpenAPI y todos los tests en cada PR y en
+cada push a `develop` o `main`. En esos push, si todo está en verde, publica la imagen en GHCR.
+
+El job `Contrato` compara el OpenAPI del código con el acordado en `fis-library/docs`
+([`compare_openapi.py`](scripts/compare_openapi.py)). De momento solo informa.
 
 ## Estructura
 
@@ -156,17 +172,17 @@ config/              settings y urls
 catalogue/
   models.py          libro, ediciones, autores y géneros
   services.py        altas de libros y ediciones
+  selectors.py       lecturas de libros; las vistas no consultan la base de datos
   isbn.py            validación y conversión de ISBN
   migrations/        colecciones, índices y reglas
   seed/              datos iniciales
   management/        comando seed_catalogue
   views.py           endpoints
   serializers.py     forma de respuestas y parámetros (y del OpenAPI)
-  fixtures.py        datos fijos de los stubs
   authentication.py  Bearer dummy-<userId>
   errors.py          formato de error {code, message, details?}
 docs/adrs/           decisiones de arquitectura
 tests/
   in_process/        con el cliente de Django
-  out_of_process/    contra el micro levantado (marca e2e; aún vacío)
+  out_of_process/    contra el micro levantado (marca e2e)
 ```

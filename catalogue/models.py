@@ -12,6 +12,7 @@ from django_mongodb_backend.fields import (
     EmbeddedModelArrayField,
     ObjectIdField,
 )
+from django_mongodb_backend.managers import MongoManager
 from django_mongodb_backend.models import EmbeddedModel
 
 from .isbn import InvalidIsbn, to_isbn13
@@ -118,11 +119,34 @@ class Book(models.Model):
     first_published_year = models.IntegerField(null=True, blank=True)
     edition_count = models.PositiveIntegerField()
 
+    objects = MongoManager()
+
     class Meta:
         db_table = "books"
 
     def __str__(self):
         return self.title
+
+    @property
+    def author_names(self):
+        return [author.name for author in self.authors]
+
+    @property
+    def main_genre(self):
+        return self.genres[0] if self.genres else None
+
+    @property
+    def main_edition_data(self):
+        return next(e for e in self.editions if e.isbn13 == self.main_edition)
+
+    @property
+    def editions_newest_first(self):
+        undated_last = ""
+        return sorted(self.editions, key=lambda e: e.published_date or undated_last, reverse=True)
+
+    @property
+    def isbns(self):
+        return [edition.isbn13 for edition in self.editions_newest_first]
 
     def clean(self):
         """El backend no ejecuta los validadores de los modelos embebidos, así que se hace aquí."""
