@@ -16,7 +16,7 @@ docker compose up --build
 ```
 
 El usuario y la contraseña de `MONGODB_URI` son los mismos que en `MONGO_INITDB_*`. Mejor solo con letras
-y números. Los `CAMBIAME` de "Servicios" todavía no se usan.
+y números. En "Servicios", el broker y SPACE todavía no se usan.
 
 En menos de un minuto, `docker compose ps` muestra `app` como `healthy`. El micro queda en el puerto 8001 y
 MongoDB en el 27018; se cambian con `APP_PORT` y `MONGO_PORT`. Auth usa 8000 y 27017 y Catálogo 8001 y 27018,
@@ -44,7 +44,7 @@ python manage.py runserver 8001
 ```
 
 Swagger en <http://localhost:8001/api/v1/catalogue/docs>. Para las rutas protegidas, pulsa
-**Authorize** y escribe `dummy-<userId>`, por ejemplo `dummy-u-123`.
+**Authorize** y pega un token (ver [Autenticación](#autenticación)).
 
 ### Con el gateway
 
@@ -60,15 +60,27 @@ Hay que repetirlo cada vez que se vuelva a crear el contenedor. CORS lo configur
 
 ## Variables de entorno
 
-Están todas en [`.env.example`](.env.example). Con `ENV=prod`, `DJANGO_SECRET_KEY` y `MONGODB_URI` son
-obligatorias.
+Están todas en [`.env.example`](.env.example). Con `ENV=prod` son obligatorias `DJANGO_SECRET_KEY`,
+`MONGODB_URI` y una de las dos del JWT: `JWT_PUBLIC_KEY` o `JWT_JWKS_URL`.
 
 La base de datos es la de `MONGODB_DB_NAME`. Si falta, la que lleve `MONGODB_URI` en la ruta y, si no,
 `buks_catalogue`.
 
+## Autenticación
+
+Las rutas protegidas piden `Authorization: Bearer <token>`, con uno de estos dos:
+
+- **El JWT de Auth.** El micro comprueba la firma con la clave pública, sin llamar a Auth en cada petición. La
+  clave es `JWT_PUBLIC_KEY` y, si está vacía, la que publica Auth en `JWT_JWKS_URL`.
+- **`dummy-<userId>`**, para trabajar sin Auth. Solo vale con `ENV=local` o `ENV=ci`. Si falta `ENV` se toma
+  `local`, así que en producción hay que poner `ENV=prod`.
+
+Si un token bueno da 401, mira el log: avisa cuando el problema es la clave y no el token. Cómo conseguir un token
+y qué URL poner: [guía del JWT](https://github.com/fis-library/docs/blob/main/infrastructure/jwt-guide.md).
+
 ## Endpoints
 
-Prefijo `/api/v1/catalogue/`. Todas las rutas piden `Authorization: Bearer dummy-<userId>`
+Prefijo `/api/v1/catalogue/`. Todas las rutas piden token
 salvo `health`, `ready`, `docs` y `openapi.json`.
 
 | Método | Ruta | Para qué |
@@ -179,7 +191,8 @@ catalogue/
   management/        comando seed_catalogue
   views.py           endpoints
   serializers.py     forma de respuestas y parámetros (y del OpenAPI)
-  authentication.py  Bearer dummy-<userId>
+  tokens.py          validación del JWT con la clave pública de Auth
+  authentication.py  usuario de la petición, según el token
   errors.py          formato de error {code, message, details?}
 docs/adrs/           decisiones de arquitectura
 tests/

@@ -1,12 +1,15 @@
 import os
 
 import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
 from django.conf import settings
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 from rest_framework.test import APIClient
 
 API = "/api/v1/catalogue"
+USER_ID = "675f1a2b3c4d5e6f7a8b9c0d"  # Como los de Auth: un ObjectId.
 
 
 def mongo_is_up():
@@ -28,6 +31,29 @@ def pytest_collection_modifyitems(items):
         item.add_marker(pytest.mark.skip(reason="No hay MongoDB en MONGODB_URI"))
 
 
+def new_private_key():
+    """Una clave nueva, solo en memoria."""
+    return rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+
+def public_pem(private_key):
+    return private_key.public_key().public_bytes(
+        serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo).decode()
+
+
+@pytest.fixture(scope="session")
+def auth_key():
+    """Hace de clave privada de Auth."""
+    return new_private_key()
+
+
+@pytest.fixture(autouse=True)
+def jwt_settings(settings, auth_key):
+    """Los tests no usan ni la clave ni la URL del `.env`: no dependen de Auth ni de la red."""
+    settings.JWT_PUBLIC_KEY = public_pem(auth_key)
+    settings.JWT_JWKS_URL = ""
+
+
 @pytest.fixture
 def anon():
     """Cliente sin token."""
@@ -38,7 +64,7 @@ def anon():
 def client():
     """Cliente con el token de transición `Bearer dummy-<userId>`."""
     c = APIClient()
-    c.credentials(HTTP_AUTHORIZATION="Bearer dummy-u-123")
+    c.credentials(HTTP_AUTHORIZATION=f"Bearer dummy-{USER_ID}")
     return c
 
 
