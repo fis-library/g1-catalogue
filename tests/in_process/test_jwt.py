@@ -89,6 +89,7 @@ def test_roles_cambiados_a_mano_401(status, signed):
 
 def test_solo_se_acepta_rs256(status, signed):
     assert status(signed(key="x" * 32, alg="HS256")) == 401
+    assert status(signed(alg="RS512")) == 401  # Firmado con la clave buena.
     _, payload, _ = signed().split(".")
     assert status(f"{b64({'alg': 'none', 'typ': 'JWT'})}.{payload}.") == 401
 
