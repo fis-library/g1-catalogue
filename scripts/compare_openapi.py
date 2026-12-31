@@ -15,6 +15,8 @@ from pathlib import Path
 import yaml
 
 METHODS = ("get", "post", "put", "patch", "delete")
+# Las devuelve el gateway, no el micro: solo están en el contrato.
+GATEWAY_RESPONSES = {"429"}
 
 
 def resolve(doc, param):
@@ -68,8 +70,9 @@ def main(contract_path, generated_path):
             if ct and gt and ct != gt:
                 issues.append(f"parámetro {name[0]}: {gt} (contrato: {ct})")
         cr, gr = set(map(str, c.get("responses", {}))), set(map(str, g.get("responses", {})))
-        if cr - gr:
-            issues.append(f"faltan respuestas {sorted(cr - gr)}")
+        missing = cr - gr - GATEWAY_RESPONSES
+        if missing:
+            issues.append(f"faltan respuestas {sorted(missing)}")
         if gr - cr:
             issues.append(f"respuestas de más {sorted(gr - cr)}")
         failed |= bool(issues)
