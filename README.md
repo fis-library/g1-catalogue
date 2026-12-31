@@ -66,6 +66,11 @@ Están todas en [`.env.example`](.env.example). Con `ENV=prod` son obligatorias 
 La base de datos es la de `MONGODB_DB_NAME`. Si falta, la que lleve `MONGODB_URI` en la ruta y, si no,
 `buks_catalogue`.
 
+`CATALOGUE_OPENLIBRARY_USER_AGENT` es cómo nos identificamos ante Open Library: `bUkS-catalogue (<correo del
+equipo>)`. El valor real va solo en el `.env`. Es opcional: vacía, el micro arranca igual, pero el límite baja de 3
+peticiones por segundo a 1. Todavía no la usa ningún código. Endpoints, límites y qué guardar en caché:
+[Open Library](docs/open-library.md).
+
 ## Autenticación
 
 Las rutas protegidas piden `Authorization: Bearer <token>`, con uno de estos dos:
@@ -195,6 +200,7 @@ catalogue/
   authentication.py  usuario de la petición, según el token
   errors.py          formato de error {code, message, details?}
 docs/adrs/           decisiones de arquitectura
+docs/open-library.md  cómo se comporta la API de Open Library y sus límites
 tests/
   in_process/        con el cliente de Django
   out_of_process/    contra el micro levantado (marca e2e)
