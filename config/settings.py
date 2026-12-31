@@ -100,6 +100,10 @@ if IS_PROD and not (JWT_PUBLIC_KEY or JWT_JWKS_URL):
 # `Bearer dummy-<userId>`, para trabajar sin Auth. Una lista cerrada: con un ENV mal escrito, se rechaza.
 ALLOW_DUMMY_TOKEN = ENV in ("local", "ci")
 
+# --- Open Library -------------------------------------------------------------
+# Con aplicación y contacto permite 3 peticiones por segundo; vacía, 1. Ver docs/open-library.md.
+OPENLIBRARY_USER_AGENT = os.environ.get("CATALOGUE_OPENLIBRARY_USER_AGENT", "").strip()
+
 # --- API ---------------------------------------------------------------------
 API_PREFIX = "api/v1/catalogue/"
 

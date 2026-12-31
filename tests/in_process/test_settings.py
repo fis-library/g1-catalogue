@@ -57,3 +57,19 @@ def test_clave_publica_en_una_sola_linea():
         capture_output=True, text=True, check=True,
     )
     assert res.stdout.splitlines() == ["uno", "dos"]
+
+
+@pytest.mark.parametrize(("value", "expected"), [
+    (" bUkS-catalogue (equipo@example.org) ", "bUkS-catalogue (equipo@example.org)"),
+    (None, ""),
+])
+def test_user_agent_de_open_library_es_opcional(value, expected):
+    env = {**os.environ, "ENV": "prod", "DJANGO_SECRET_KEY": "x", "MONGODB_URI": "mongodb://localhost/x",
+           "JWT_PUBLIC_KEY": "x", "CATALOGUE_OPENLIBRARY_USER_AGENT": value}
+    if value is None:
+        del env["CATALOGUE_OPENLIBRARY_USER_AGENT"]
+    res = subprocess.run(
+        [sys.executable, "-c", "from config import settings; print(settings.OPENLIBRARY_USER_AGENT)"],
+        cwd=settings.BASE_DIR, env=env, capture_output=True, text=True, check=True,
+    )
+    assert res.stdout.strip() == expected
