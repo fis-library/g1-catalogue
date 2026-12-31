@@ -90,13 +90,23 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
+# --- JWT ---------------------------------------------------------------------
+# Clave pública de Auth. En una variable, el PEM puede ir en una sola línea con "\n".
+JWT_PUBLIC_KEY = os.environ.get("JWT_PUBLIC_KEY", "").replace("\\n", "\n").strip()
+JWT_JWKS_URL = os.environ.get("JWT_JWKS_URL", "").strip()  # Solo se usa si JWT_PUBLIC_KEY está vacía.
+if IS_PROD and not (JWT_PUBLIC_KEY or JWT_JWKS_URL):
+    raise ImproperlyConfigured("JWT_PUBLIC_KEY o JWT_JWKS_URL es obligatoria con ENV=prod")
+
+# `Bearer dummy-<userId>`, para trabajar sin Auth. Una lista cerrada: con un ENV mal escrito, se rechaza.
+ALLOW_DUMMY_TOKEN = ENV in ("local", "ci")
+
 # --- API ---------------------------------------------------------------------
 API_PREFIX = "api/v1/catalogue/"
 
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["djangorestframework_camel_case.render.CamelCaseJSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["djangorestframework_camel_case.parser.CamelCaseJSONParser"],
-    "DEFAULT_AUTHENTICATION_CLASSES": ["catalogue.authentication.DummyBearerAuthentication"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["catalogue.authentication.BearerAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "UNAUTHENTICATED_USER": None,
     "UNAUTHENTICATED_TOKEN": None,
